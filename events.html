@@ -23,6 +23,8 @@
       --text:       #1A1C2B;
       --text-muted: rgba(26,28,43,0.55);
       --page-pad:   clamp(24px, 5vw, 72px);
+      --focus:      #1A4FA3;
+      --focus-on-dark: #C7DCF5;
     }
 
     html { scroll-behavior: smooth; }
@@ -246,6 +248,18 @@
     .past-year { font-size: 11px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.06em; margin-bottom: 6px; }
     .past-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
     .past-desc { font-size: 13px; line-height: 1.65; color: var(--text-muted); }
+    .past-media-link {
+      position: relative; display: inline-block; margin-top: 12px;
+      font-size: 13px; font-weight: 600; line-height: 20px; color: var(--blue);
+      text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px;
+      border-radius: 4px;
+      transition: transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .past-media-link::before { content: ''; position: absolute; inset: -12px -8px; }
+    @media (hover: hover) { .past-media-link:hover { color: var(--navy); } }
+    .past-media-link:active { transform: translateY(1px); }
+    .past-media-link:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+    @media (prefers-reduced-motion: reduce) { .past-media-link { transition: none; } }
 
     /* ─── CTA ─── */
     .cta {
@@ -280,14 +294,14 @@
     .footer-inner { max-width: 1200px; margin: 0 auto; }
     .footer-top { display: grid; grid-template-columns: 1.4fr 1fr; gap: 80px; align-items: start; margin-bottom: 64px; }
     .footer-brand { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
-    .footer-tagline { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.45); max-width: 320px; }
+    .footer-tagline { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.7); max-width: 320px; }
     .footer-nav { display: flex; gap: 60px; }
-    .footer-col h4 { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.35; margin-bottom: 14px; }
+    .footer-col h4 { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.7; margin-bottom: 14px; }
     .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
-    .footer-col a { font-size: 13px; color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s; }
-    .footer-col a:hover { color: #fff; }
+    .footer-col a { font-size: 13px; color: rgba(255,255,255,0.6); text-decoration: none; }
+    .footer-col a:hover { color: var(--white); }
     .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.1); }
-    .footer-copy { font-size: 12px; color: rgba(255,255,255,0.25); }
+    .footer-copy { font-size: 12px; color: rgba(255,255,255,0.7); }
     .footer-socials { display: flex; gap: 12px; }
     .footer-soc {
       width: 40px; height: 40px; border-radius: 50%;
@@ -295,31 +309,12 @@
       display: flex; align-items: center; justify-content: center;
       font-size: 12px; font-weight: 700;
       color: rgba(255,255,255,0.55); text-decoration: none;
-      transition: border-color 0.2s, color 0.2s, background 0.2s;
+      transition: transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    .footer-soc:hover { border-color: #fff; color: #fff; background: rgba(255,255,255,0.08); }
-  .nav-hamburger { display: none; background: none; border: none; font-size: 24px; color: var(--navy); cursor: pointer; padding: 4px 8px; }
+    @media (hover: hover) { .footer-soc:hover { border-color: var(--white); color: var(--white); background: rgba(255,255,255,0.08); } }
 
 @media (max-width: 768px) {
-  /* NAV */
-  nav { padding: 10px 20px; }
-  .nav-logo img { height: 48px; }
   .nav-logo-text { display: none; }
-  .nav-hamburger { display: block; }
-  .nav-links {
-    position: fixed; top: 68px; left: 0; right: 0;
-    background: rgba(255,255,255,0.98);
-    backdrop-filter: blur(14px);
-    flex-direction: column; align-items: center;
-    gap: 0; padding: 0;
-    display: none;
-    border-bottom: 1px solid rgba(26,79,163,0.1);
-    z-index: 99;
-    transform: none;
-  }
-  .nav-links.open { display: flex; }
-  .nav-links li { width: 100%; text-align: center; }
-  .nav-links a { display: block; padding: 16px; font-size: 18px; border-bottom: 1px solid rgba(26,79,163,0.06); }
 
   /* PAGE HERO */
   .page-hero { padding: 110px 20px 60px; }
@@ -351,8 +346,6 @@
   .cta { padding: 72px 20px; }
   .cta-h2 { font-size: 56px; }
 
-  /* NAV SOCIALS */
-  .nav-socials { display: none; }
 
   /* FOOTER */
   footer { padding: 60px 20px 40px; }
@@ -375,18 +368,92 @@
 
 
 </style>
+  <style>
+    /* ═══ SHARED CHROME: nav + footer states and the compact nav. Identical on all six pages; edit them together. ═══ */
+    :root {
+      --chrome-edge: rgba(26,79,163,0.1);
+      --chrome-rule: rgba(26,79,163,0.06);
+      --chrome-lift: 0 20px 32px -12px rgba(11,37,73,0.14);
+      --chrome-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --chrome-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .nav-logo { border-radius: 8px; transition: transform 160ms var(--chrome-spring), opacity 160ms var(--chrome-out); -webkit-tap-highlight-color: transparent; }
+    @media (hover: hover) { .nav-logo:hover { opacity: 0.85; } }
+    .nav-logo:active { transform: scale(0.98); }
+    .nav-logo:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+    .nav-links a { transition: opacity 160ms var(--chrome-out); -webkit-tap-highlight-color: transparent; }
+    .nav-links a:focus-visible { opacity: 1; outline: 2px solid var(--focus); outline-offset: 4px; border-radius: 4px; }
+    .nav-links a:active { opacity: 0.8; }
+    .nav-soc { border-radius: 4px; transition: opacity 160ms var(--chrome-out), transform 160ms var(--chrome-spring); }
+    .nav-soc:active { transform: translateY(0) scale(0.94); }
+    .nav-soc:focus-visible { opacity: 1; outline: 2px solid var(--focus); outline-offset: 4px; }
+    .nav-hamburger {
+      display: none; position: relative; place-items: center;
+      width: 44px; height: 44px; margin-right: -8px; padding: 0;
+      border: 0; border-radius: 12px; background: none; color: var(--navy);
+      cursor: pointer; -webkit-tap-highlight-color: transparent;
+      transition: transform 160ms var(--chrome-spring);
+    }
+    .nav-hamburger::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--blue-pale); opacity: 0; transition: opacity 160ms var(--chrome-out); }
+    @media (hover: hover) { .nav-hamburger:hover::before { opacity: 1; } }
+    .nav-hamburger:active { transform: scale(0.94); }
+    .nav-hamburger:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    .nav-hamburger svg { position: relative; display: block; overflow: visible; }
+    .nav-hamburger line { transform-box: fill-box; transform-origin: center; transition: transform 280ms var(--chrome-spring), opacity 160ms var(--chrome-out); }
+    .nav-hamburger[aria-expanded="true"] .nb-top { transform: translateY(5px) rotate(45deg); }
+    .nav-hamburger[aria-expanded="true"] .nb-mid { opacity: 0; }
+    .nav-hamburger[aria-expanded="true"] .nb-bot { transform: translateY(-5px) rotate(-45deg); }
+    .footer-col a:focus-visible { outline: 2px solid var(--focus-on-dark); outline-offset: 3px; border-radius: 4px; color: var(--white); }
+    .footer-col a:active { opacity: 0.8; }
+    .footer-soc:active { transform: scale(0.94); }
+    .footer-soc:focus-visible { outline: 2px solid var(--focus-on-dark); outline-offset: 3px; }
+
+    /* 1024–1279px: the full nav, tightened so logo, links and socials keep clear of each other. */
+    @media (min-width: 1024px) and (max-width: 1279px) {
+      .nav-logo img { height: 60px; }
+      .nav-links { gap: 22px; }
+      .nav-links a { font-size: 15px; white-space: nowrap; }
+    }
+    /* Below 1024px: the menu button and an opaque drop-down menu. */
+    @media (max-width: 1023px) {
+      nav { padding: 10px var(--page-pad); }
+      .nav-logo img { height: 48px; }
+      .nav-socials { display: none; }
+      .nav-hamburger { display: grid; }
+      .nav-links {
+        position: fixed; top: 68px; left: 0; right: 0; z-index: 99;
+        display: none; flex-direction: column; align-items: stretch; gap: 0;
+        max-height: calc(100dvh - 68px); overflow-y: auto; padding: 0;
+        background: var(--white); backdrop-filter: none;
+        border-bottom: 1px solid var(--chrome-edge);
+        box-shadow: var(--chrome-lift);
+        transform: none;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links li { width: 100%; text-align: center; }
+      .nav-links a { display: block; padding: 16px; font-size: 18px; line-height: 1.3; border-bottom: 1px solid var(--chrome-rule); }
+      .nav-links a:focus-visible { outline-offset: -4px; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 10px 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .nav-logo, .nav-links a, .nav-soc, .nav-hamburger, .nav-hamburger::before, .nav-hamburger line, .footer-soc { transition: none; }
+    }
+  </style>
 </head>
 <body>
 
   <!-- NAV -->
-  <nav>
+  <nav aria-label="Main">
     <a href="index.html" class="nav-logo">
       <img src="brand_assets/Photos/Logo.png" alt="GRACE 羅斯林華協" />
     </a>
-    <ul class="nav-links">
+    <ul class="nav-links" id="site-menu">
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html">About</a></li>
-      <li><a href="events.html" class="active">Events</a></li>
+      <li><a href="events.html" class="active" aria-current="page">Events</a></li>
+      <li><a href="media.html">Media</a></li>
       <li><a href="community-partners.html">Community Partners</a></li>
       <li><a href="contact.html">Contact</a></li>
     </ul>
@@ -394,7 +461,7 @@
       <a href="https://www.facebook.com/roslyn.grace.311" target="_blank" rel="noopener" class="nav-soc" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
       <a href="https://www.instagram.com/roslyn_grace8" target="_blank" rel="noopener" class="nav-soc" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
     </div>
-  <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">&#9776;</button>
+  <button class="nav-hamburger" id="nav-hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><line class="nb-top" x1="2" y1="4" x2="16" y2="4"/><line class="nb-mid" x1="2" y1="9" x2="16" y2="9"/><line class="nb-bot" x1="2" y1="14" x2="16" y2="14"/></svg></button>
 </nav>
 
   <!-- PAGE HERO -->
@@ -506,6 +573,7 @@
             <div class="past-year">2026 · Fundraiser</div>
             <div class="past-title">Smash Hunger Tennis Tournament</div>
             <p class="past-desc">Inaugural Smash Hunger Tennis Tournament hosted by Councilwoman Christine Liu, raising more than $22,000 in food and monetary donations for local food pantries.</p>
+            <a href="media.html?event=smash-hunger-2026" class="past-media-link" aria-label="Photos &amp; videos from the Smash Hunger Tennis Tournament">Photos &amp; videos</a>
           </div>
         </div>
         <div class="past-card">
@@ -586,6 +654,7 @@
             <h4>Get Involved</h4>
             <ul>
               <li><a href="events.html">Events</a></li>
+              <li><a href="media.html">Media</a></li>
               <li><a href="community-partners.html">Community Partners</a></li>
               <li><a href="contact.html">Contact</a></li>
             </ul>
@@ -603,11 +672,20 @@
   </footer>
 
 <script>
+  // Site menu (below 1024px): the button reports its state; Esc closes the menu and returns focus to it.
   const hamburger = document.getElementById('nav-hamburger');
-  const navLinks = document.querySelector('.nav-links');
+  const navLinks = document.getElementById('site-menu');
   if (hamburger && navLinks) {
-    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
-    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+    const setMenu = (open) => {
+      navLinks.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', String(open));
+    };
+    hamburger.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navLinks.classList.contains('open')) { setMenu(false); hamburger.focus(); }
+    });
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
   }
 
 </script>

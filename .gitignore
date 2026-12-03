@@ -7,3 +7,13 @@ temporary screenshots/
 A_0070D045A260228_200649J4_CANON.MP4
 clone_screenshot.png
 serve.py
+
+# Media section — private sources and raw footage (repo is public; never commit these)
+media-private/
+2026/
+*.mov
+*.MOV
+.env
+.env*.local
+.vercel/
+.mcp.json

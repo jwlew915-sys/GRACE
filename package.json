@@ -1,5 +1,17 @@
 {
+  "name": "grace-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "media:sync": "node --env-file-if-exists=.env.local scripts/media-sync.mjs",
+    "media:signins": "node --env-file-if-exists=.env.local scripts/media-signins.mjs"
+  },
   "dependencies": {
+    "@vercel/blob": "^2.9.0",
+    "@vercel/functions": "^3.12.1",
     "puppeteer": "^24.39.1"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6"
   }
 }

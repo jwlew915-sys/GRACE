@@ -1,0 +1,172 @@
+{
+  "_note": "Sample data for LOCAL PREVIEW ONLY (localhost). Production reads the private manifest through /api/media. Titles/durations of demo videos are placeholders.",
+  "events": [
+    {
+      "slug": "community-meeting-2026-12",
+      "title": "GRACE Community Meeting",
+      "date": "2026-12-01",
+      "dateLabel": "December 1, 2026",
+      "place": null,
+      "videos": [
+        {
+          "id": "demo-meeting",
+          "title": "Full meeting",
+          "duration": "1:51:10",
+          "poster": "brand_assets/Photos/grace_formal_event.jpg"
+        }
+      ],
+      "photos": []
+    },
+    {
+      "slug": "coffee-with-grace-2026",
+      "title": "Coffee with GRACE",
+      "date": "2026-10-01",
+      "dateLabel": "2026",
+      "place": null,
+      "videos": [],
+      "photos": [
+        {
+          "thumb": "Event%20Photos/Coffee%20w%20GRACE/WhatsApp%20Image%202026-10-30%20at%208.53.51%20AM%20(1).jpeg",
+          "full": "Event%20Photos/Coffee%20w%20GRACE/WhatsApp%20Image%202026-10-30%20at%208.53.51%20AM%20(1).jpeg",
+          "w": 1600,
+          "h": 1200,
+          "alt": "Photo 1 of 4 from Coffee with GRACE"
+        },
+        {
+          "thumb": "Event%20Photos/Coffee%20w%20GRACE/WhatsApp%20Image%202026-10-30%20at%208.53.51%20AM%20(2).jpeg",
+          "full": "Event%20Photos/Coffee%20w%20GRACE/WhatsApp%20Image%202026-10-30%20at%208.53.51%20AM%20(2).jpeg",
+          "w": 1600,
+          "h": 1200,
+          "alt": "Photo 2 of 4 from Coffee with GRACE"
+        },
+        {
+          "thumb": "Event%20Photos/Coffee%20w%20GRACE/WhatsApp%20Image%202026-10-30%20at%208.53.51%20AM%20(3).jpeg",
+          "full": "Event%20Photos/Coffee%20w%20GRACE/WhatsApp%20Image%202026-10-30%20at%208.53.51%20AM%20(3).jpeg",
+          "w": 1600,
+          "h": 1200,
+          "alt": "Photo 3 of 4 from Coffee with GRACE"
+        },
+        {
+          "thumb": "Event%20Photos/Coffee%20w%20GRACE/WhatsApp%20Image%202026-10-30%20at%208.53.51%20AM.jpeg",
+          "full": "Event%20Photos/Coffee%20w%20GRACE/WhatsApp%20Image%202026-10-30%20at%208.53.51%20AM.jpeg",
+          "w": 1600,
+          "h": 1200,
+          "alt": "Photo 4 of 4 from Coffee with GRACE"
+        }
+      ]
+    },
+    {
+      "slug": "mid-autumn-festival-2026",
+      "title": "Nassau County Mid-Autumn Festival",
+      "date": "2026-09-25",
+      "dateLabel": "2026",
+      "place": null,
+      "videos": [],
+      "photos": [
+        {
+          "thumb": "Event%20Photos/2026%20Nassau%20County%20Mid%20Autumn/1WhatsApp%20Image%202026-10-30%20at%209.25.09%20AM.jpeg",
+          "full": "Event%20Photos/2026%20Nassau%20County%20Mid%20Autumn/1WhatsApp%20Image%202026-10-30%20at%209.25.09%20AM.jpeg",
+          "w": 1600,
+          "h": 900,
+          "alt": "Photo 1 of 3 from Nassau County Mid-Autumn Festival"
+        },
+        {
+          "thumb": "Event%20Photos/2026%20Nassau%20County%20Mid%20Autumn/2WhatsApp%20Image%202026-10-30%20at%209.25.09%20AM.jpeg",
+          "full": "Event%20Photos/2026%20Nassau%20County%20Mid%20Autumn/2WhatsApp%20Image%202026-10-30%20at%209.25.09%20AM.jpeg",
+          "w": 900,
+          "h": 1600,
+          "alt": "Photo 2 of 3 from Nassau County Mid-Autumn Festival"
+        },
+        {
+          "thumb": "Event%20Photos/2026%20Nassau%20County%20Mid%20Autumn/WhatsApp%20Image%202026-10-30%20at%209.25.09%20AM.jpeg",
+          "full": "Event%20Photos/2026%20Nassau%20County%20Mid%20Autumn/WhatsApp%20Image%202026-10-30%20at%209.25.09%20AM.jpeg",
+          "w": 1600,
+          "h": 1200,
+          "alt": "Photo 3 of 3 from Nassau County Mid-Autumn Festival"
+        }
+      ]
+    },
+    {
+      "slug": "dragon-boat-festival-2026",
+      "title": "Dragon Boat Festival",
+      "date": "2026-06-19",
+      "dateLabel": "2026",
+      "place": null,
+      "videos": [
+        {
+          "id": "demo-race",
+          "title": "Sample clip 1",
+          "duration": "3:12",
+          "poster": "brand_assets/Photos/dragon_boat.jpg"
+        },
+        {
+          "id": "demo-team",
+          "title": "Sample clip 2",
+          "duration": "1:05",
+          "poster": "brand_assets/Photos/team_bagels_and_bao.jpg"
+        }
+      ],
+      "photos": [
+        {
+          "thumb": "Event%20Photos/2026%20Dragon%20Boat/WhatsApp%20Image%202026-10-30%20at%209.16.25%20AM%20(1).jpeg",
+          "full": "Event%20Photos/2026%20Dragon%20Boat/WhatsApp%20Image%202026-10-30%20at%209.16.25%20AM%20(1).jpeg",
+          "w": 1600,
+          "h": 1200,
+          "alt": "Photo 1 of 5 from Dragon Boat Festival"
+        },
+        {
+          "thumb": "Event%20Photos/2026%20Dragon%20Boat/WhatsApp%20Image%202026-10-30%20at%209.16.25%20AM%20(2).jpeg",
+          "full": "Event%20Photos/2026%20Dragon%20Boat/WhatsApp%20Image%202026-10-30%20at%209.16.25%20AM%20(2).jpeg",
+          "w": 1200,
+          "h": 1600,
+          "alt": "Photo 2 of 5 from Dragon Boat Festival"
+        },
+        {
+          "thumb": "Event%20Photos/2026%20Dragon%20Boat/WhatsApp%20Image%202026-10-30%20at%209.16.25%20AM%20(3).jpeg",
+          "full": "Event%20Photos/2026%20Dragon%20Boat/WhatsApp%20Image%202026-10-30%20at%209.16.25%20AM%20(3).jpeg",
+          "w": 1600,
+          "h": 1200,
+          "alt": "Photo 3 of 5 from Dragon Boat Festival"
+        },
+        {
+          "thumb": "Event%20Photos/2026%20Dragon%20Boat/WhatsApp%20Image%202026-10-30%20at%209.16.25%20AM%20(4).jpeg",
+          "full": "Event%20Photos/2026%20Dragon%20Boat/WhatsApp%20Image%202026-10-30%20at%209.16.25%20AM%20(4).jpeg",
+          "w": 1200,
+          "h": 1600,
+          "alt": "Photo 4 of 5 from Dragon Boat Festival"
+        },
+        {
+          "thumb": "Event%20Photos/2026%20Dragon%20Boat/WhatsApp%20Image%202026-10-30%20at%209.16.25%20AM.jpeg",
+          "full": "Event%20Photos/2026%20Dragon%20Boat/WhatsApp%20Image%202026-10-30%20at%209.16.25%20AM.jpeg",
+          "w": 1200,
+          "h": 1600,
+          "alt": "Photo 5 of 5 from Dragon Boat Festival"
+        }
+      ]
+    },
+    {
+      "slug": "smash-hunger-2026",
+      "title": "Smash Hunger Tennis Tournament",
+      "date": "2026-05-01",
+      "dateLabel": "2026",
+      "place": null,
+      "videos": [],
+      "photos": [
+        {
+          "thumb": "Event%20Photos/2026%20Smash%20Hunger/Smash%20Hunger.jpeg",
+          "full": "Event%20Photos/2026%20Smash%20Hunger/Smash%20Hunger.jpeg",
+          "w": 1600,
+          "h": 1200,
+          "alt": "Photo 1 of 2 from Smash Hunger Tennis Tournament"
+        },
+        {
+          "thumb": "Event%20Photos/2026%20Smash%20Hunger/Smash%20Hunger_2.jpeg",
+          "full": "Event%20Photos/2026%20Smash%20Hunger/Smash%20Hunger_2.jpeg",
+          "w": 1600,
+          "h": 1200,
+          "alt": "Photo 2 of 2 from Smash Hunger Tennis Tournament"
+        }
+      ]
+    }
+  ]
+}

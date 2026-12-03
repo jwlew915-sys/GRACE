@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photos &amp; Videos — GRACE: Greater Roslyn Association for Chinese Enrichment</title>
+  <meta name="description" content="Watch videos and browse photo albums from GRACE community events in Roslyn, New York." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ═══ TOKENS ═══ */
+    :root {
+      /* Site palette: identical on every GRACE page */
+      --navy:       #0B2549;
+      --blue:       #1A4FA3;
+      --blue-mid:   #2B6CB8;
+      --blue-light: #C7DCF5;
+      --blue-pale:  #EFF5FD;
+      --red:        #C8273A;
+      --gold:       #C5922A;
+      --white:      #ffffff;
+      --off-white:  #F4F6FB;
+      --text:       #1A1C2B;
+      --text-muted: rgba(26,28,43,0.55);
+      --page-pad:   clamp(24px, 5vw, 72px);
+
+      /* Media page: type */
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+
+      /* Media page: colour roles, all derived from the site palette */
+      --ink: var(--navy);
+      --ink-body: var(--text);
+      --ink-quiet: rgba(26,28,43,0.7);
+      --ink-on-dark: var(--white);
+      --ink-on-dark-quiet: rgba(255,255,255,0.8);
+      --ink-on-navy-quiet: var(--blue-light);
+      --line: rgba(26,79,163,0.16);
+      --field-edge: rgba(11,37,73,0.5);
+      --field-edge-hover: var(--navy);
+      --focus: var(--blue);
+      --focus-on-dark: var(--blue-light);
+      --error: var(--red);
+      --hover-wash: var(--blue-pale);
+      --skeleton: rgba(26,79,163,0.09);
+      --chip-bg: rgba(11,37,73,0.84);
+      --spinner-track: rgba(255,255,255,0.35);
+      --viewer-bg: var(--text);
+      --viewer-backdrop: rgba(26,28,43,0);
+      --viewer-control: rgba(255,255,255,0.12);
+      --viewer-control-hover: rgba(255,255,255,0.24);
+      --viewer-control-edge: rgba(255,255,255,0.4);
+      --photo-tint: rgba(26,79,163,0.16);
+      --photo-fade-clear: rgba(11,37,73,0);
+      --poster-fade: rgba(11,37,73,0.6);
+      --demo-wash: rgba(197,146,42,0.18);
+      --note-wash: var(--blue-pale);
+      --cover-edge: rgba(255,255,255,0.14);
+      --mosaic-tint: rgba(26,79,163,0.42);
+      --mosaic-fade: rgba(11,37,73,0.6);
+      --mosaic-fade-top: rgba(11,37,73,0.08);
+      --clear: rgba(255,255,255,0);
+
+      /* Depth: base → elevated → floating, navy-tinted and low opacity */
+      --shadow-1: 0 1px 2px rgba(11,37,73,0.06), 0 6px 16px rgba(11,37,73,0.06);
+      --shadow-2: 0 2px 6px rgba(11,37,73,0.05), 0 16px 36px rgba(11,37,73,0.1);
+      --shadow-3: 0 10px 24px rgba(11,37,73,0.12), 0 30px 64px rgba(11,37,73,0.16);
+
+      /* Space (4px scale), radius, motion */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 24px;
+      --space-6: 32px;
+      --space-7: 48px;
+      --space-8: 64px;
+      --space-9: 96px;
+      --radius-s: 10px;
+      --radius-m: 16px;
+      --radius-l: 24px;
+      --radius-pill: 100px;
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur-1: 160ms;
+      --dur-2: 280ms;
+
+      /* Layout: --nav-h tracks the shared nav's height at each breakpoint */
+      --nav-h: 97px;
+      --side-w: 300px;
+      --cover: 56px;
+    }
+    @media (max-width: 1279px) { :root { --nav-h: 85px; } }
+    @media (max-width: 1023px) { :root { --nav-h: 69px; } }
+
+    /* ═══ BASE ═══ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    html, body { overflow-x: clip; }
+    html { scroll-padding-top: calc(var(--nav-h) + var(--space-4)); }
+    main:focus { outline: none; }
+    html.viewer-open { overflow: hidden; }
+    body {
+      font-family: var(--font-body);
+      background: var(--white);
+      color: var(--ink-body);
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--blue-light); color: var(--navy); }
+    .sr-only {
+      position: absolute !important; width: 1px; height: 1px;
+      overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+    }
+
+    .skip-link {
+      position: fixed; top: var(--space-3); left: var(--space-3); z-index: 300;
+      padding: var(--space-3) var(--space-5);
+      border-radius: var(--radius-pill);
+      background: var(--navy); color: var(--white);
+      font-family: var(--font-body); font-size: 15px; font-weight: 600;
+      text-decoration: none;
+      transform: translateY(-200%);
+    }
+    .skip-link:focus { transform: none; }
+    .skip-link:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .skip-link:hover { background: var(--blue); }
+    .skip-link:active { transform: scale(0.97); }
+
+    /* ═══ PAGE FRAME ═══ */
+    .mp { background: var(--off-white); line-height: 1.7; }
+    .mp-band {
+      min-height: 100svh;
+      padding: calc(var(--nav-h) + var(--space-8)) var(--page-pad) var(--space-9);
+    }
+
+    /* ─── Buttons (one primary recipe for the page) ─── */
+    .btn-primary {
+      position: relative; isolation: isolate;
+      display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+      min-height: 52px; padding: 0 var(--space-6);
+      border: 0; border-radius: var(--radius-pill);
+      background: var(--navy); color: var(--white);
+      font-family: var(--font-body); font-size: 15px; font-weight: 600; line-height: 1.2;
+      white-space: nowrap; cursor: pointer;
+      transition: transform var(--dur-2) var(--ease-spring);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-primary::after {
+      content: ''; position: absolute; inset: 0; z-index: -1;
+      border-radius: inherit; box-shadow: var(--shadow-3);
+      opacity: 0; transition: opacity var(--dur-2) var(--ease-out);
+    }
+    @media (hover: hover) {
+      .btn-primary:hover { transform: translateY(-2px); }
+      .btn-primary:hover::after { opacity: 1; }
+    }
+    .btn-primary:active { transform: translateY(0) scale(0.98); }
+    .btn-primary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .btn-primary[aria-disabled="true"] { cursor: progress; }
+    /* The label never moves: the spinner sits just left of it and fades in. */
+    .btn-label { position: relative; display: inline-block; }
+    .btn-spinner {
+      position: absolute; top: 50%; right: calc(100% + var(--space-3));
+      width: 16px; height: 16px; margin-top: calc(-1 * var(--space-2)); border-radius: 50%;
+      border: 2px solid var(--spinner-track); border-top-color: var(--white);
+      opacity: 0; transition: opacity var(--dur-1) var(--ease-out);
+    }
+    .btn-primary.is-pending .btn-spinner { opacity: 1; animation: mp-spin 0.8s linear infinite; }
+    @keyframes mp-spin { to { transform: rotate(360deg); } }
+    @keyframes mp-in { to { opacity: 1; } }
+    @keyframes mp-fade { from { opacity: 0; } }
+    @keyframes mp-rise { from { transform: translateY(8px); } }
+
+    /* ═══ GATE ═══ */
+    .gate { position: relative; display: grid; align-items: center; }
+    .gate .gate-inner { animation: mp-rise 420ms var(--ease-spring) both, mp-fade var(--dur-2) var(--ease-out) both; }
+    /* After sign-in the gate stays painted over the app while it fades out. */
+    .gate.is-leaving {
+      position: absolute; top: 0; left: 0; right: 0; z-index: 2;
+      background: var(--off-white); pointer-events: none;
+    }
+    .gate-inner {
+      width: 100%; max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 536px);
+      gap: var(--space-7); align-items: center;
+    }
+    .gate-title {
+      font-family: var(--font-display); font-weight: 900;
+      font-size: clamp(36px, 4.8vw, 68px); line-height: 1.04; letter-spacing: -0.03em;
+      color: var(--ink); max-width: 13ch; text-wrap: balance;
+      overflow-wrap: break-word; min-width: 0;
+    }
+    /* The page's one brand moment: public community photos, blurred and tinted navy,
+       behind the opaque form card. No text ever sits on the mosaic itself. */
+    .gate-stage { position: relative; isolation: isolate; padding: var(--space-7); }
+    .gate-mosaic {
+      position: absolute; inset: 0; z-index: -1;
+      border-radius: var(--radius-l); overflow: hidden;
+      background: var(--navy); box-shadow: var(--shadow-1);
+    }
+    .gate-tiles {
+      position: absolute; inset: 0;
+      display: grid; gap: var(--space-1);
+      grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr));
+    }
+    /* Each tile clips its own blur, so the gutters stay crisp and the panel reads as a mosaic.
+       The blur sits on the static image and is never animated. */
+    .gate-tile { position: relative; overflow: hidden; }
+    .gate-tile img {
+      position: absolute; inset: calc(-1 * var(--space-5));
+      width: calc(100% + 2 * var(--space-5)); height: calc(100% + 2 * var(--space-5));
+      object-fit: cover; display: block;
+      filter: blur(14px) saturate(1.3);
+    }
+    .gate-mosaic::before, .gate-mosaic::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+    .gate-mosaic::before { background: var(--mosaic-tint); mix-blend-mode: multiply; }
+    .gate-mosaic::after { background: linear-gradient(to top, var(--mosaic-fade), var(--mosaic-fade-top)); }
+    .gate-lede {
+      margin-top: var(--space-5); max-width: 36ch;
+      font-size: 18px; line-height: 1.6; color: var(--ink-quiet);
+    }
+    .gate-card {
+      position: relative;
+      background: var(--white);
+      border-radius: var(--radius-l);
+      box-shadow: var(--shadow-3);
+      padding: var(--space-6);
+    }
+    .field-label {
+      display: block; margin-bottom: var(--space-2);
+      font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--ink);
+    }
+    .field {
+      display: block; width: 100%; height: 52px;
+      padding: 0 var(--space-4);
+      border: 1px solid var(--field-edge); border-radius: var(--radius-s);
+      outline: 2px solid var(--clear); outline-offset: 2px;
+      background: var(--white); color: var(--ink-body);
+      font-family: var(--font-body); font-size: 16px; line-height: 1.4;
+      caret-color: var(--blue);
+    }
+    .field::placeholder { color: var(--ink-quiet); }
+    .field:hover { border-color: var(--field-edge-hover); }
+    .field:focus-visible { outline-color: var(--focus); border-color: var(--field-edge-hover); }
+    .field:active { border-color: var(--field-edge-hover); }
+    .field[aria-invalid="true"] { border-color: var(--error); }
+    .field[aria-invalid="true"]:focus-visible { outline-color: var(--error); border-color: var(--error); }
+    .field-error {
+      min-height: 1lh; margin-top: var(--space-2);
+      font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--error);
+    }
+    .field-error:empty { min-height: 0; margin-top: 0; }
+    .check {
+      display: flex; align-items: center; gap: var(--space-3);
+      min-height: 44px; margin-top: var(--space-1);
+      font-size: 15px; line-height: 1.4; color: var(--ink-body);
+      cursor: pointer; width: fit-content;
+    }
+    .check input {
+      flex: none; width: 20px; height: 20px; margin: 0;
+      accent-color: var(--blue); cursor: pointer;
+      transition: transform var(--dur-1) var(--ease-spring);
+    }
+    .check input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    @media (hover: hover) { .check:hover span { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; } }
+    .check:active input { transform: scale(0.9); }
+    .gate-card .btn-primary { width: 100%; margin-top: var(--space-4); }
+    .form-error { margin-top: var(--space-3); font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--error); }
+    .form-error:empty { margin-top: 0; }
+    .gate-note { margin-top: var(--space-4); font-size: 14px; line-height: 1.5; color: var(--ink-quiet); }
+    .hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+    /* ═══ EMPTY / ERROR ═══ */
+    .status { display: grid; align-items: center; }
+    .status-inner { width: 100%; max-width: 1200px; margin: 0 auto; }
+    .status-title {
+      font-family: var(--font-display); font-weight: 900;
+      font-size: clamp(40px, 4.8vw, 64px); line-height: 1.04; letter-spacing: -0.03em;
+      color: var(--ink); overflow-wrap: break-word; min-width: 0;
+    }
+    .status-title:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: var(--radius-s); }
+    .status-text { margin-top: var(--space-4); max-width: 42ch; font-size: 18px; line-height: 1.6; color: var(--ink-quiet); }
+    .status .btn-primary { margin-top: var(--space-6); }
+
+    /* ═══ APP SHELL ═══ */
+    .shell-wrap { padding: calc(var(--nav-h) + var(--space-7)) var(--page-pad) var(--space-9); min-height: 100svh; }
+    .notes {
+      max-width: 1200px; margin: 0 auto var(--space-5);
+      display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3);
+    }
+    .demo-note, .route-note {
+      display: inline-flex; align-items: center; gap: var(--space-2);
+      padding: var(--space-1) var(--space-3);
+      border-radius: var(--radius-pill);
+      color: var(--ink);
+      font-size: 13px; font-weight: 600; line-height: 1.5;
+    }
+    .demo-note { background: var(--demo-wash); }
+    .route-note { background: var(--note-wash); }
+    .route-note svg { flex: none; color: var(--blue); }
+    .shell {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: var(--side-w) minmax(0, 1fr);
+      gap: var(--space-7); align-items: start;
+    }
+    /* Quick answers never flash the skeleton: it only appears after 300ms. */
+    .shell[aria-busy="true"] { opacity: 0; animation: mp-in 200ms var(--ease-out) 300ms forwards; }
+
+    /* ─── Sidebar: the event list ─── */
+    .side {
+      position: sticky; top: calc(var(--nav-h) + var(--space-5));
+      max-height: calc(100dvh - var(--nav-h) - var(--space-7));
+      display: flex; flex-direction: column;
+      background: var(--white);
+      border-radius: var(--radius-l);
+      box-shadow: var(--shadow-2);
+      padding: var(--space-5) var(--space-2) var(--space-2);
+    }
+    .side-title {
+      padding: 0 var(--space-3); /* lines up with the covers: side 8 + list 4 + row 8 */
+      font-family: var(--font-display); font-weight: 700;
+      font-size: 30px; line-height: 1.1; letter-spacing: -0.03em;
+      color: var(--ink); overflow-wrap: break-word; min-width: 0;
+    }
+    .side-title:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: var(--radius-s); }
+    .ev-nav {
+      margin-top: var(--space-4); padding: var(--space-1);
+      min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+      scrollbar-width: thin; scrollbar-color: var(--line) var(--clear);
+    }
+    .ev-list { list-style: none; display: flex; flex-direction: column; gap: var(--space-1); }
+    .ev-link {
+      position: relative; isolation: isolate;
+      display: flex; align-items: flex-start; gap: var(--space-3);
+      padding: var(--space-2) var(--space-4) var(--space-2) var(--space-2);
+      border-radius: 12px;
+      color: var(--ink); text-decoration: none;
+      transition: transform var(--dur-1) var(--ease-spring);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .ev-link-text { display: flex; flex-direction: column; min-width: 0; padding-top: var(--space-1); }
+    /* Cover: radius nests inside the row (12 − 8 inset = 4). Photos show in true colour. */
+    .ev-cover {
+      position: relative; flex: none;
+      width: var(--cover); height: var(--cover);
+      border-radius: 4px; overflow: hidden;
+      background: var(--navy);
+    }
+    .ev-cover::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--cover-edge); }
+    .ev-cover img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      opacity: 0; transition: opacity var(--dur-2) var(--ease-out);
+    }
+    .ev-cover img.is-loaded { opacity: 1; }
+    .ev-link::before {
+      content: ''; position: absolute; inset: 0; z-index: -1;
+      border-radius: inherit; background: var(--hover-wash);
+      opacity: 0; transition: opacity var(--dur-1) var(--ease-out);
+    }
+    @media (hover: hover) { .ev-link:hover::before { opacity: 1; } }
+    .ev-link:active { transform: scale(0.985); }
+    .ev-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    .ev-link[aria-current="page"] { background: var(--navy); color: var(--white); }
+    .ev-link[aria-current="page"]::before { display: none; }
+    .ev-link-title {
+      font-family: var(--font-display); font-weight: 700;
+      font-size: 18px; line-height: 1.3; letter-spacing: -0.01em;
+    }
+    .ev-link-date { margin-top: var(--space-1); font-size: 14px; line-height: 1.5; color: var(--ink-quiet); }
+    .ev-link-count { font-size: 13px; line-height: 1.5; color: var(--ink-quiet); }
+    .ev-link[aria-current="page"] .ev-link-date,
+    .ev-link[aria-current="page"] .ev-link-count { color: var(--ink-on-navy-quiet); }
+    .ev-link-chev { display: none; }
+
+    /* ─── Main: the selected event ─── */
+    .ev-main { min-width: 0; }
+    .ev-back {
+      display: none; align-items: center; gap: var(--space-2);
+      min-height: 44px; margin-bottom: var(--space-5);
+      padding: 0 var(--space-4) 0 var(--space-3);
+      border: 0; border-radius: var(--radius-pill);
+      background: var(--white); color: var(--ink); box-shadow: var(--shadow-1);
+      font-family: var(--font-body); font-size: 15px; font-weight: 600; line-height: 1.2;
+      cursor: pointer;
+      transition: transform var(--dur-1) var(--ease-spring);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .ev-back svg { transition: transform var(--dur-2) var(--ease-spring); }
+    @media (hover: hover) { .ev-back:hover svg { transform: translateX(-3px); } }
+    .ev-back:active { transform: scale(0.97); }
+    .ev-back:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .ev-title {
+      font-family: var(--font-display); font-weight: 700;
+      font-size: clamp(32px, 3.4vw, 48px); line-height: 1.05; letter-spacing: -0.03em;
+      color: var(--ink); overflow-wrap: break-word; min-width: 0;
+    }
+    .ev-title:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: var(--radius-s); }
+    .ev-meta {
+      margin-top: var(--space-3);
+      display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5);
+      font-size: 15px; line-height: 1.5; color: var(--ink-quiet);
+    }
+    .ev-meta-item { display: inline-flex; align-items: center; gap: var(--space-2); }
+    .ev-meta-item svg { flex: none; color: currentColor; }
+
+    /* Player: YouTube facade */
+    .ev-videos { margin-top: var(--space-6); }
+    .player {
+      position: relative; aspect-ratio: 16 / 9;
+      border-radius: var(--radius-l);
+      background: var(--navy); box-shadow: var(--shadow-2);
+    }
+    .player-poster, .player-demo {
+      position: absolute; inset: 0;
+      display: block; width: 100%; height: 100%;
+      padding: 0; border: 0; border-radius: inherit; overflow: hidden;
+      background: var(--navy); color: var(--white);
+    }
+    .player-poster { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .player-poster img, .player-demo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .player-poster::before, .player-demo::before {
+      content: ''; position: absolute; inset: 0; z-index: 1;
+      background: var(--photo-tint); mix-blend-mode: multiply;
+    }
+    .player-poster::after, .player-demo::after {
+      content: ''; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(to top, var(--poster-fade), var(--photo-fade-clear) 55%);
+    }
+    .player-demo::after { background: var(--chip-bg); }
+    .player-play {
+      position: absolute; inset: 0; z-index: 2; margin: auto;
+      width: 88px; height: 88px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--white); color: var(--navy);
+      box-shadow: var(--shadow-3);
+      transition: transform var(--dur-2) var(--ease-spring);
+    }
+    .player-play svg { grid-area: 1 / 1; margin-left: var(--space-1); transition: opacity var(--dur-1) var(--ease-out); }
+    /* While YouTube loads, the play button turns into a spinner over the poster. */
+    .player-play::after {
+      content: ''; grid-area: 1 / 1;
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 3px solid var(--line); border-top-color: var(--navy);
+      opacity: 0; transition: opacity var(--dur-1) var(--ease-out);
+    }
+    .player-poster.is-loading { cursor: progress; }
+    .player-poster.is-loading .player-play svg { opacity: 0; }
+    .player-poster.is-loading .player-play::after { opacity: 1; animation: mp-spin 0.8s linear infinite; }
+    @media (hover: hover) { .player-poster:hover .player-play { transform: scale(1.04); } }
+    .player-poster:active .player-play { transform: scale(0.95); }
+    .player-poster:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .player-dur, .mv-dur {
+      position: absolute; z-index: 2;
+      border-radius: 6px;
+      background: var(--chip-bg); color: var(--white);
+      font-family: var(--font-body); font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.4;
+    }
+    .player-dur { right: var(--space-4); bottom: var(--space-4); padding: var(--space-1) var(--space-3); font-size: 13px; }
+    .player-demo-msg {
+      position: absolute; inset: 0; z-index: 2;
+      display: grid; place-items: center; padding: var(--space-6);
+      text-align: center; font-size: 17px; font-weight: 500; line-height: 1.5;
+    }
+    .player-demo:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .player iframe {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      border: 0; border-radius: inherit; background: var(--navy);
+    }
+    .player iframe:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .player-cap { margin-top: var(--space-3); font-size: 17px; font-weight: 600; line-height: 1.5; color: var(--ink); }
+
+    .sub-head {
+      font-family: var(--font-display); font-weight: 700;
+      font-size: 24px; line-height: 1.2; letter-spacing: -0.02em; color: var(--ink);
+    }
+
+    /* More videos */
+    .mv-block { margin-top: var(--space-7); }
+    .mv-row {
+      list-style: none;
+      display: flex; gap: var(--space-4);
+      margin: var(--space-3) calc(-1 * var(--space-2)) 0;
+      padding: var(--space-2);
+      overflow-x: auto; scroll-snap-type: x proximity;
+      scrollbar-width: thin; scrollbar-color: var(--line) var(--clear);
+    }
+    .mv-item { flex: 0 0 clamp(180px, 30%, 240px); scroll-snap-align: start; }
+    .mv {
+      display: block; width: 100%;
+      padding: 0; border: 0; border-radius: var(--radius-m);
+      background: none; color: inherit; text-align: left;
+      font-family: var(--font-body); cursor: pointer;
+      transition: transform var(--dur-1) var(--ease-spring);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .mv-thumb {
+      position: relative; display: block; aspect-ratio: 16 / 9;
+      border-radius: var(--radius-m); overflow: hidden;
+      background: var(--navy); box-shadow: var(--shadow-1);
+    }
+    .mv-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .mv-thumb::before {
+      content: ''; position: absolute; inset: 0; z-index: 1;
+      background: var(--photo-tint); mix-blend-mode: multiply;
+    }
+    .mv-thumb::after {
+      content: ''; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(to top, var(--poster-fade), var(--photo-fade-clear) 60%);
+    }
+    .mv-play {
+      position: absolute; inset: 0; z-index: 2; margin: auto;
+      width: 44px; height: 44px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--white); color: var(--navy); box-shadow: var(--shadow-1);
+      transition: transform var(--dur-2) var(--ease-spring);
+    }
+    .mv-play svg { margin-left: 2px; }
+    .mv-dur { right: var(--space-2); bottom: var(--space-2); padding: 0 var(--space-2); font-size: 12px; }
+    .mv-title { display: block; margin-top: var(--space-2); font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+    @media (hover: hover) { .mv:hover .mv-play { transform: scale(1.04); } }
+    .mv:active { transform: scale(0.98); }
+    .mv:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+    /* Photos: justified rows laid out in JS (layoutGrid). Each tile keeps its photo's
+       shape and every full row spans the column exactly. Album photos show in true
+       colour: no tint or gradient (owner decision, 2026-12-03). */
+    .ph-block { margin-top: var(--space-7); }
+    .ev-head + .ph-block, .ev-lead + .ph-block { margin-top: var(--space-6); }
+    .ph-grid {
+      --ph-gap: var(--space-3);
+      position: relative; list-style: none;
+      margin-top: var(--space-4);
+    }
+    .ph-item { position: absolute; top: 0; left: 0; }
+    /* Hover lift: a resting shadow that fades in under the raised tile. */
+    .ph-item::before {
+      content: ''; position: absolute; inset: 0;
+      border-radius: var(--radius-m); box-shadow: var(--shadow-2);
+      opacity: 0; transition: opacity var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-spring);
+    }
+    .ph {
+      position: relative; display: block; width: 100%; height: 100%;
+      padding: 0; border: 0; border-radius: var(--radius-m); overflow: hidden;
+      background: var(--skeleton); cursor: zoom-in;
+      transition: transform var(--dur-2) var(--ease-spring);
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+    }
+    .ph img, .viewer-img {
+      pointer-events: none;
+      -webkit-user-select: none; user-select: none;
+      -webkit-user-drag: none; -webkit-touch-callout: none;
+    }
+    .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ph img { opacity: 0; transition: opacity var(--dur-2) var(--ease-out); }
+    .ph img.is-loaded { opacity: 1; }
+    .ph-shield { position: absolute; inset: 0; z-index: 2; }
+    @media (hover: hover) {
+      .ph:hover { transform: translateY(-2px); }
+      .ph-item:hover::before { opacity: 1; transform: translateY(-2px); }
+    }
+    .ph:active { transform: scale(0.98); }
+    .ph:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+    /* Photo-only events: the first photo leads in the player's place. */
+    .ev-lead { margin-top: var(--space-6); }
+    .ph.ph-lead { height: auto; max-height: 70vh; border-radius: var(--radius-l); box-shadow: var(--shadow-2); }
+
+    /* ─── Loading skeleton ─── */
+    .sk {
+      display: block; border-radius: var(--radius-s);
+      background: var(--skeleton);
+      animation: mp-pulse 1.2s ease-in-out infinite alternate;
+    }
+    @keyframes mp-pulse { from { opacity: 1; } to { opacity: 0.45; } }
+    .sk-item { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3) var(--space-4); }
+    .sk-l1 { height: 18px; width: 78%; }
+    .sk-l2 { height: 12px; width: 42%; }
+    .sk-title { height: 44px; width: 62%; }
+    .sk-meta { height: 14px; width: 18%; margin-top: var(--space-4); }
+    .sk-player { aspect-ratio: 16 / 9; margin-top: var(--space-6); border-radius: var(--radius-l); }
+    .sk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin-top: var(--space-7); }
+    .sk-grid .sk { aspect-ratio: 4 / 3; border-radius: var(--radius-m); }
+
+    /* ═══ PHOTO VIEWER ═══ */
+    .viewer {
+      position: fixed; inset: 0;
+      width: 100%; height: 100%; max-width: none; max-height: none;
+      margin: 0; padding: 0; border: 0;
+      background: var(--viewer-bg); color: var(--ink-on-dark);
+      overflow: hidden; cursor: zoom-out;
+      opacity: 0; transition: opacity var(--dur-2) var(--ease-out);
+    }
+    .viewer.is-open { opacity: 1; }
+    .viewer::backdrop { background: var(--viewer-backdrop); }
+    .viewer-stage {
+      position: absolute; inset: 80px var(--space-9);
+      display: grid; place-items: center;
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+      touch-action: pan-y pinch-zoom;
+      -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+    }
+    .viewer-img {
+      display: block; max-width: 100%; max-height: 100%;
+      width: auto; height: auto; object-fit: contain;
+      border-radius: var(--radius-s);
+    }
+    .viewer-shield { position: absolute; inset: 0; z-index: 1; }
+    .viewer-bar {
+      position: absolute; top: 0; left: 0; right: 0; z-index: 2;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: var(--space-4) var(--space-5);
+    }
+    .viewer-count { font-size: 15px; font-weight: 500; line-height: 1.4; color: var(--ink-on-dark-quiet); font-variant-numeric: tabular-nums; }
+    .viewer-btn {
+      position: relative; z-index: 2;
+      width: 52px; height: 52px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--viewer-control); color: var(--ink-on-dark);
+      border: 1px solid var(--viewer-control-edge);
+      cursor: pointer;
+      transition: transform var(--dur-1) var(--ease-spring);
+      -webkit-tap-highlight-color: transparent;
+    }
+    @media (hover: hover) { .viewer-btn:hover { background: var(--viewer-control-hover); } }
+    .viewer-btn:active { transform: scale(0.92); }
+    .viewer-btn:focus-visible { outline: 3px solid var(--focus-on-dark); outline-offset: 3px; }
+    .viewer-prev, .viewer-next { position: absolute; top: 0; bottom: 0; margin-block: auto; }
+    .viewer-prev { left: var(--space-5); }
+    .viewer-next { right: var(--space-5); }
+
+    /* ═══ TABLET ═══ */
+    @media (max-width: 1023px) {
+      :root { --side-w: 264px; --cover: 48px; }
+      .shell { gap: var(--space-5); }
+      .side-title { font-size: 26px; }
+      .ev-link-title { font-size: 16px; }
+      .gate-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 464px); gap: var(--space-6); }
+      .gate-stage { padding: var(--space-6); }
+    }
+
+    /* ═══ PHONE: the list first, then one event at a time ═══ */
+    @media (max-width: 767px) {
+      :root { --cover: 88px; }
+      .mp-band { padding-top: calc(var(--nav-h) + var(--space-7)); padding-bottom: var(--space-8); }
+      .gate { align-items: start; }
+      .gate-inner { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+      .gate-lede { font-size: 17px; }
+      /* A short photo band peeks above the form card. */
+      .gate-stage { padding: var(--space-7) var(--space-3) 0; }
+      .gate-mosaic { bottom: auto; height: 112px; border-radius: var(--radius-m); }
+      .gate-card { padding: var(--space-5); }
+      .shell-wrap { padding-top: calc(var(--nav-h) + var(--space-5)); padding-bottom: var(--space-8); }
+      .shell { display: block; }
+      .side { position: static; max-height: none; padding: 0; background: none; box-shadow: none; border-radius: 0; }
+      .side-title { padding: 0; font-size: 36px; }
+      .ev-nav { margin-top: var(--space-5); padding: 0; overflow: visible; }
+      .ev-list { gap: var(--space-3); }
+      .ev-link {
+        align-items: center; gap: var(--space-4);
+        padding: var(--space-2) var(--space-8) var(--space-2) var(--space-2);
+        border-radius: var(--radius-m);
+        background: var(--white); box-shadow: var(--shadow-1);
+      }
+      .ev-link-title { font-size: 18px; }
+      .ev-link-text { padding-top: 0; }
+      .ev-cover { border-radius: var(--space-2); } /* 16 − 8 inset */
+      .ev-link-chev {
+        display: block; position: absolute; right: var(--space-5); top: 50%;
+        transform: translateY(-50%); color: var(--ink-quiet);
+      }
+      .shell[data-view="list"] .ev-main { display: none; }
+      .shell[data-view="event"] .ev-nav { display: none; }
+      .shell[data-view="event"] .side-title {
+        position: absolute; width: 1px; height: 1px;
+        overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+      }
+      .ev-back { display: inline-flex; }
+      .ev-title { font-size: 34px; }
+      .ev-videos { margin-top: var(--space-5); }
+      .player { border-radius: var(--radius-m); }
+      .player-play { width: 68px; height: 68px; }
+      .mv-item { flex-basis: 70%; }
+      .ev-lead { margin-top: var(--space-5); }
+      .ph-grid { --ph-gap: var(--space-2); }
+      .ph, .ph-item::before { border-radius: var(--radius-s); }
+      .ph.ph-lead { border-radius: var(--radius-m); }
+      .sk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .viewer-stage { inset: 72px var(--space-3) var(--space-9); }
+      .viewer-bar { padding: var(--space-3) var(--space-4); }
+      .viewer-prev, .viewer-next { top: auto; bottom: var(--space-5); margin-block: 0; }
+      .viewer-prev { left: var(--space-4); }
+      .viewer-next { right: var(--space-4); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      /* The skeleton still waits 300ms, then appears in one step. */
+      .shell[aria-busy="true"] { animation: mp-in 1ms linear 300ms forwards !important; }
+      /* Static progress marks instead of spinning ones. */
+      .btn-spinner { border-top-color: var(--spinner-track); border-right-color: var(--white); }
+      .player-play::after { border-top-color: var(--line); border-right-color: var(--navy); }
+    }
+  </style>
+  <style>
+    /* ═══ SHARED SITE CHROME: nav + footer, copied verbatim from events.html. Keep in sync across pages. ═══ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px var(--page-pad);
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(26,79,163,0.1);
+    }
+    .nav-logo { display: flex; align-items: center; text-decoration: none; }
+    .nav-logo img { height: 72px; width: auto; display: block; }
+    .nav-links { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 32px; list-style: none; }
+    .nav-links a { font-size: 16px; font-weight: 500; color: var(--navy); text-decoration: none; opacity: 0.6; transition: opacity 0.2s; }
+    .nav-links a:hover, .nav-links a.active { opacity: 1; }
+    .nav-socials { display: flex; align-items: center; gap: 12px; }
+    .nav-soc {
+      display: flex; align-items: center; justify-content: center;
+      color: var(--navy); opacity: 0.55;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .nav-soc:hover { opacity: 1; transform: translateY(-1px); }
+
+    footer { background: var(--text); color: var(--white); padding: 80px var(--page-pad) 48px; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-top { display: grid; grid-template-columns: 1.4fr 1fr; gap: 80px; align-items: start; margin-bottom: 64px; }
+    .footer-brand { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
+    .footer-tagline { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.7); max-width: 320px; }
+    .footer-nav { display: flex; gap: 60px; }
+    .footer-col h4 { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.7; margin-bottom: 14px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .footer-col a { font-size: 13px; color: rgba(255,255,255,0.6); text-decoration: none; }
+    .footer-col a:hover { color: var(--white); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.1); }
+    .footer-copy { font-size: 12px; color: rgba(255,255,255,0.7); }
+    .footer-socials { display: flex; gap: 12px; }
+    .footer-soc {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700;
+      color: rgba(255,255,255,0.55); text-decoration: none;
+      transition: transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @media (hover: hover) { .footer-soc:hover { border-color: var(--white); color: var(--white); background: rgba(255,255,255,0.08); } }
+
+@media (max-width: 768px) {
+
+
+  /* FOOTER */
+  footer { padding: 60px 20px 40px; }
+  .footer-top { grid-template-columns: 1fr; gap: 36px; }
+  .footer-brand { align-items: center; text-align: center; }
+  .footer-brand img { margin: 0 auto; }
+  .footer-tagline { text-align: center; max-width: 100%; }
+  .footer-nav { justify-content: center; gap: 40px; }
+  .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+}
+  </style>
+  <style>
+    /* ═══ SHARED CHROME: nav + footer states and the compact nav. Identical on all six pages; edit them together. ═══ */
+    :root {
+      --chrome-edge: rgba(26,79,163,0.1);
+      --chrome-rule: rgba(26,79,163,0.06);
+      --chrome-lift: 0 20px 32px -12px rgba(11,37,73,0.14);
+      --chrome-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --chrome-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .nav-logo { border-radius: 8px; transition: transform 160ms var(--chrome-spring), opacity 160ms var(--chrome-out); -webkit-tap-highlight-color: transparent; }
+    @media (hover: hover) { .nav-logo:hover { opacity: 0.85; } }
+    .nav-logo:active { transform: scale(0.98); }
+    .nav-logo:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+    .nav-links a { transition: opacity 160ms var(--chrome-out); -webkit-tap-highlight-color: transparent; }
+    .nav-links a:focus-visible { opacity: 1; outline: 2px solid var(--focus); outline-offset: 4px; border-radius: 4px; }
+    .nav-links a:active { opacity: 0.8; }
+    .nav-soc { border-radius: 4px; transition: opacity 160ms var(--chrome-out), transform 160ms var(--chrome-spring); }
+    .nav-soc:active { transform: translateY(0) scale(0.94); }
+    .nav-soc:focus-visible { opacity: 1; outline: 2px solid var(--focus); outline-offset: 4px; }
+    .nav-hamburger {
+      display: none; position: relative; place-items: center;
+      width: 44px; height: 44px; margin-right: -8px; padding: 0;
+      border: 0; border-radius: 12px; background: none; color: var(--navy);
+      cursor: pointer; -webkit-tap-highlight-color: transparent;
+      transition: transform 160ms var(--chrome-spring);
+    }
+    .nav-hamburger::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--blue-pale); opacity: 0; transition: opacity 160ms var(--chrome-out); }
+    @media (hover: hover) { .nav-hamburger:hover::before { opacity: 1; } }
+    .nav-hamburger:active { transform: scale(0.94); }
+    .nav-hamburger:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    .nav-hamburger svg { position: relative; display: block; overflow: visible; }
+    .nav-hamburger line { transform-box: fill-box; transform-origin: center; transition: transform 280ms var(--chrome-spring), opacity 160ms var(--chrome-out); }
+    .nav-hamburger[aria-expanded="true"] .nb-top { transform: translateY(5px) rotate(45deg); }
+    .nav-hamburger[aria-expanded="true"] .nb-mid { opacity: 0; }
+    .nav-hamburger[aria-expanded="true"] .nb-bot { transform: translateY(-5px) rotate(-45deg); }
+    .footer-col a:focus-visible { outline: 2px solid var(--focus-on-dark); outline-offset: 3px; border-radius: 4px; color: var(--white); }
+    .footer-col a:active { opacity: 0.8; }
+    .footer-soc:active { transform: scale(0.94); }
+    .footer-soc:focus-visible { outline: 2px solid var(--focus-on-dark); outline-offset: 3px; }
+
+    /* 1024–1279px: the full nav, tightened so logo, links and socials keep clear of each other. */
+    @media (min-width: 1024px) and (max-width: 1279px) {
+      .nav-logo img { height: 60px; }
+      .nav-links { gap: 22px; }
+      .nav-links a { font-size: 15px; white-space: nowrap; }
+    }
+    /* Below 1024px: the menu button and an opaque drop-down menu. */
+    @media (max-width: 1023px) {
+      nav { padding: 10px var(--page-pad); }
+      .nav-logo img { height: 48px; }
+      .nav-socials { display: none; }
+      .nav-hamburger { display: grid; }
+      .nav-links {
+        position: fixed; top: 68px; left: 0; right: 0; z-index: 99;
+        display: none; flex-direction: column; align-items: stretch; gap: 0;
+        max-height: calc(100dvh - 68px); overflow-y: auto; padding: 0;
+        background: var(--white); backdrop-filter: none;
+        border-bottom: 1px solid var(--chrome-edge);
+        box-shadow: var(--chrome-lift);
+        transform: none;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links li { width: 100%; text-align: center; }
+      .nav-links a { display: block; padding: 16px; font-size: 18px; line-height: 1.3; border-bottom: 1px solid var(--chrome-rule); }
+      .nav-links a:focus-visible { outline-offset: -4px; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 10px 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .nav-logo, .nav-links a, .nav-soc, .nav-hamburger, .nav-hamburger::before, .nav-hamburger line, .footer-soc { transition: none; }
+    }
+  </style>
+  <noscript><style>.mp-js-only { display: none !important; }</style></noscript>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- NAV -->
+  <nav aria-label="Main">
+    <a href="index.html" class="nav-logo">
+      <img src="brand_assets/Photos/Logo.png" alt="GRACE 羅斯林華協" />
+    </a>
+    <ul class="nav-links" id="site-menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="media.html" class="active" aria-current="page">Media</a></li>
+      <li><a href="community-partners.html">Community Partners</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-socials">
+      <a href="https://www.facebook.com/roslyn.grace.311" target="_blank" rel="noopener" class="nav-soc" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+      <a href="https://www.instagram.com/roslyn_grace8" target="_blank" rel="noopener" class="nav-soc" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+    </div>
+  <button class="nav-hamburger" id="nav-hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-menu"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><line class="nb-top" x1="2" y1="4" x2="16" y2="4"/><line class="nb-mid" x1="2" y1="9" x2="16" y2="9"/><line class="nb-bot" x1="2" y1="14" x2="16" y2="14"/></svg></button>
+</nav>
+
+  <main id="main" class="mp" tabindex="-1">
+    <p class="sr-only" role="status" id="mp-live"></p>
+
+    <!-- EMAIL GATE (shown when /api/media answers 401) -->
+    <section class="mp-band gate" id="mp-gate" aria-labelledby="gate-title" hidden>
+      <div class="gate-inner">
+        <div class="gate-copy">
+          <h1 class="gate-title" id="gate-title">Photos &amp; videos from GRACE events</h1>
+          <p class="gate-lede">Enter your email to watch event videos and browse the photo albums.</p>
+        </div>
+        <div class="gate-stage">
+          <!-- Public homepage photos only (never album media), shrunk to 240px and blurred past recognition -->
+          <div class="gate-mosaic" aria-hidden="true">
+            <div class="gate-tiles">
+              <span class="gate-tile"><img src="brand_assets/Photos/gate-mosaic/mosaic-1.jpg" alt="" width="240" height="240" loading="lazy" decoding="async" /></span>
+              <span class="gate-tile"><img src="brand_assets/Photos/gate-mosaic/mosaic-2.jpg" alt="" width="240" height="240" loading="lazy" decoding="async" /></span>
+              <span class="gate-tile"><img src="brand_assets/Photos/gate-mosaic/mosaic-3.jpg" alt="" width="240" height="240" loading="lazy" decoding="async" /></span>
+              <span class="gate-tile"><img src="brand_assets/Photos/gate-mosaic/mosaic-4.jpg" alt="" width="240" height="240" loading="lazy" decoding="async" /></span>
+              <span class="gate-tile"><img src="brand_assets/Photos/gate-mosaic/mosaic-5.jpg" alt="" width="240" height="240" loading="lazy" decoding="async" /></span>
+              <span class="gate-tile"><img src="brand_assets/Photos/gate-mosaic/mosaic-6.jpg" alt="" width="240" height="240" loading="lazy" decoding="async" /></span>
+              <span class="gate-tile"><img src="brand_assets/Photos/gate-mosaic/mosaic-7.jpg" alt="" width="240" height="240" loading="lazy" decoding="async" /></span>
+              <span class="gate-tile"><img src="brand_assets/Photos/gate-mosaic/mosaic-8.jpg" alt="" width="240" height="240" loading="lazy" decoding="async" /></span>
+            </div>
+          </div>
+        <form class="gate-card" id="gate-form" novalidate>
+          <label class="field-label" for="gate-email">Email address</label>
+          <input class="field" id="gate-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required aria-describedby="gate-email-error" />
+          <p class="field-error" id="gate-email-error" role="alert"></p>
+          <label class="check" for="gate-news">
+            <input type="checkbox" id="gate-news" name="news" />
+            <span>Send me GRACE news</span>
+          </label>
+          <div class="hp" aria-hidden="true">
+            <label for="gate-company">Company</label>
+            <input type="text" id="gate-company" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          </div>
+          <button class="btn-primary" id="gate-submit" type="submit">
+            <span class="btn-label"><span class="btn-spinner" aria-hidden="true"></span><span id="gate-submit-text">See photos &amp; videos</span></span>
+          </button>
+          <p class="form-error" id="gate-form-error" role="alert"></p>
+          <p class="gate-note">We keep your email private</p>
+        </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- EMPTY / ERROR -->
+    <section class="mp-band status" id="mp-status" aria-labelledby="status-title" hidden>
+      <div class="status-inner">
+        <h1 class="status-title" id="status-title" tabindex="-1">Photos &amp; videos</h1>
+        <p class="status-text" id="status-text"></p>
+        <button class="btn-primary" id="status-retry" type="button" hidden>Try again</button>
+      </div>
+    </section>
+
+    <!-- MEDIA BROWSER (skeleton until /api/media answers) -->
+    <div class="shell-wrap mp-js-only" id="mp-app">
+      <div class="notes" id="mp-notes" hidden></div>
+      <div class="shell" id="mp-shell" data-view="event" aria-busy="true">
+        <div class="side">
+          <h1 class="side-title" id="side-title" tabindex="-1">Photos &amp; videos</h1>
+          <div class="ev-nav" role="navigation" aria-label="Events">
+            <ul class="ev-list" id="ev-list">
+              <li class="sk-item" aria-hidden="true"><span class="sk sk-l1"></span><span class="sk sk-l2"></span></li>
+              <li class="sk-item" aria-hidden="true"><span class="sk sk-l1"></span><span class="sk sk-l2"></span></li>
+              <li class="sk-item" aria-hidden="true"><span class="sk sk-l1"></span><span class="sk sk-l2"></span></li>
+              <li class="sk-item" aria-hidden="true"><span class="sk sk-l1"></span><span class="sk sk-l2"></span></li>
+              <li class="sk-item" aria-hidden="true"><span class="sk sk-l1"></span><span class="sk sk-l2"></span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ev-main" id="ev-main">
+          <div aria-hidden="true">
+            <span class="sk sk-title"></span>
+            <span class="sk sk-meta"></span>
+            <span class="sk sk-player"></span>
+            <div class="sk-grid"><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <noscript>
+      <section class="mp-band status">
+        <div class="status-inner">
+          <h1 class="status-title">Photos &amp; videos</h1>
+          <p class="status-text">Turn on JavaScript to watch the videos and browse the photo albums.</p>
+        </div>
+      </section>
+    </noscript>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="brand_assets/logo.png" alt="GRACE 羅斯林華協" style="height:64px;width:auto;display:block;max-width:220px;object-fit:contain;" />
+          <p class="footer-tagline">Greater Roslyn Association for Chinese Enrichment — serving and strengthening the Chinese American community in Roslyn, NY since 2019.</p>
+        </div>
+        <div class="footer-nav">
+
+          <div class="footer-col">
+            <h4>Organization</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About GRACE</a></li>
+              <li><a href="about.html#leadership">Leadership</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Get Involved</h4>
+            <ul>
+              <li><a href="events.html">Events</a></li>
+              <li><a href="media.html">Media</a></li>
+              <li><a href="community-partners.html">Community Partners</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 GRACE — Greater Roslyn Association for Chinese Enrichment. All rights reserved.</p>
+        <div class="footer-socials">
+          <a href="https://www.facebook.com/roslyn.grace.311" target="_blank" rel="noopener" class="footer-soc" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="https://www.instagram.com/roslyn_grace8" target="_blank" rel="noopener" class="footer-soc" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FULL-SCREEN PHOTO VIEWER -->
+  <dialog class="viewer" id="viewer" aria-label="Photo viewer" aria-describedby="viewer-live">
+    <div class="viewer-stage" id="viewer-stage">
+      <span class="viewer-shield" aria-hidden="true"></span>
+    </div>
+    <div class="viewer-bar">
+      <p class="viewer-count" id="viewer-count" aria-hidden="true"></p>
+      <button class="viewer-btn" id="viewer-close" type="button" aria-label="Close photo viewer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+      </button>
+    </div>
+    <button class="viewer-btn viewer-prev" id="viewer-prev" type="button" aria-label="Previous photo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button class="viewer-btn viewer-next" id="viewer-next" type="button" aria-label="Next photo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+    <p class="sr-only" id="viewer-live" aria-live="polite"></p>
+  </dialog>
+
+<script>
+  // Site menu (below 1024px): the button reports its state; Esc closes the menu and returns focus to it.
+  const hamburger = document.getElementById('nav-hamburger');
+  const navLinks = document.getElementById('site-menu');
+  if (hamburger && navLinks) {
+    const setMenu = (open) => {
+      navLinks.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', String(open));
+    };
+    hamburger.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navLinks.classList.contains('open')) { setMenu(false); hamburger.focus(); }
+    });
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+  }
+
+</script>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ─── Config ─── */
+  const API_MEDIA = '/api/media';
+  const API_ACCESS = '/api/media-access';
+  const DEMO_URL = 'data/media-demo.json';
+  const DEMO_KEY = 'grace-media-demo-access';
+  const IS_LOCAL = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  const MSG_EMAIL_EMPTY = 'Enter your email address to continue.';
+  const MSG_EMAIL = 'Enter an email address like name@example.com.';
+  const MSG_GENERIC = 'We couldn’t open the albums. Try again in a moment.';
+  const MSG_LOAD = 'Photos and videos didn’t load. Check your connection, then try again.';
+  const MSG_EMPTY = 'Photos and videos from our events will appear here soon.';
+  const MSG_MISSING = 'That album isn’t available, so here are our latest.';
+  const BASE_TITLE = document.title;
+  const EASE_OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
+  const EASE_SPRING = 'cubic-bezier(0.34, 1.56, 0.64, 1)';
+  const EASE_EXIT = 'cubic-bezier(0.4, 0, 1, 1)';
+
+  const phoneMQ = window.matchMedia('(max-width: 767px)');
+  const reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const isPhone = () => phoneMQ.matches;
+  const calm = () => reduceMQ.matches;
+
+  const $ = (id) => document.getElementById(id);
+  const main = $('main');
+  const gate = $('mp-gate');
+  const form = $('gate-form');
+  const emailInput = $('gate-email');
+  const newsBox = $('gate-news');
+  const honeypot = $('gate-company');
+  const submitBtn = $('gate-submit');
+  const submitText = $('gate-submit-text');
+  const SUBMIT_LABEL = submitText.textContent;
+  const emailError = $('gate-email-error');
+  const formError = $('gate-form-error');
+  const statusSec = $('mp-status');
+  const statusTitle = $('status-title');
+  const statusText = $('status-text');
+  const retryBtn = $('status-retry');
+  const app = $('mp-app');
+  const notes = $('mp-notes');
+  const shell = $('mp-shell');
+  const sideTitle = $('side-title');
+  const list = $('ev-list');
+  const evMain = $('ev-main');
+  const live = $('mp-live');
+
+  /* ─── Small helpers ─── */
+  const ICONS = {
+    play: '<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.6v12.8a1 1 0 0 0 1.52.85l10.2-6.4a1 1 0 0 0 0-1.7L9.52 4.75A1 1 0 0 0 8 5.6z"/></svg>',
+    playSm: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.6v12.8a1 1 0 0 0 1.52.85l10.2-6.4a1 1 0 0 0 0-1.7L9.52 4.75A1 1 0 0 0 8 5.6z"/></svg>',
+    back: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="15 18 9 12 15 6"/></svg>',
+    chev: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="9 18 15 12 9 6"/></svg>',
+    date: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><line x1="16" y1="2.5" x2="16" y2="6.5"/><line x1="8" y1="2.5" x2="8" y2="6.5"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+    place: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21.5s-7-6.1-7-11.5a7 7 0 0 1 14 0c0 5.4-7 11.5-7 11.5z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+    info: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><line x1="12" y1="11" x2="12" y2="16.5"/><line x1="12" y1="7.5" x2="12" y2="7.6"/></svg>'
+  };
+  const tpl = document.createElement('template');
+  function icon(name) { tpl.innerHTML = ICONS[name]; return tpl.content.firstElementChild; }
+
+  function h(tag, attrs, ...kids) {
+    const node = document.createElement(tag);
+    if (attrs) {
+      for (const [k, v] of Object.entries(attrs)) {
+        if (v == null || v === false) continue;
+        if (k === 'class') node.className = v;
+        else if (k.startsWith('on') && typeof v === 'function') node.addEventListener(k.slice(2), v);
+        else node.setAttribute(k, v === true ? '' : String(v));
+      }
+    }
+    for (const kid of kids.flat()) if (kid != null && kid !== false && kid !== '') node.append(kid);
+    return node;
+  }
+
+  function fetchWithTimeout(url, options = {}, ms = 15000) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), ms);
+    return fetch(url, { ...options, signal: ctrl.signal }).finally(() => clearTimeout(timer));
+  }
+
+  // Screen-reader announcements: clear first, then set, so a repeated message is read again.
+  let announceTimer = 0;
+  function announce(msg) {
+    clearTimeout(announceTimer);
+    live.textContent = '';
+    announceTimer = setTimeout(() => { live.textContent = msg; }, 60);
+  }
+
+  // Images fade in once loaded instead of painting in line by line.
+  // A photo that fails to load stays hidden, leaving the quiet placeholder behind it.
+  function fadeOnLoad(img) {
+    const done = () => img.classList.add('is-loaded');
+    if (img.complete && img.naturalWidth > 0) done();
+    else img.addEventListener('load', done, { once: true });
+    return img;
+  }
+
+  // Entrances: movement on the spring, opacity on ease-out. Nothing moves under reduced motion.
+  function enter(el, { x = 0, y = 0, delay = 0 } = {}) {
+    if (!el || calm()) return;
+    const timing = { delay, fill: 'backwards' };
+    el.animate([{ transform: `translate(${x}px, ${y}px)` }, { transform: 'none' }], { ...timing, duration: 360, easing: EASE_SPRING });
+    el.animate([{ opacity: 0 }, { opacity: 1 }], { ...timing, duration: 240, easing: EASE_OUT });
+  }
+
+  // iOS only shows :active states when the document listens for touches.
+  document.addEventListener('touchstart', () => {}, { passive: true });
+
+  function plural(n, one, many) { return `${n} ${n === 1 ? one : many}`; }
+  function countLine(ev) {
+    const parts = [];
+    if (ev.videos.length) parts.push(plural(ev.videos.length, 'video', 'videos'));
+    if (ev.photos.length) parts.push(plural(ev.photos.length, 'photo', 'photos'));
+    return parts.join(', ');
+  }
+  const isDemoVideo = (v) => /^demo/i.test(v.id);
+  const ytId = (v) => encodeURIComponent(v.id);
+  const num = (x) => (typeof x === 'number' && isFinite(x) && x > 0 ? x : 0);
+
+  function normalize(raw) {
+    const evs = raw && Array.isArray(raw.events) ? raw.events : [];
+    return evs.filter((e) => e && typeof e.slug === 'string' && e.slug).map((e) => {
+      const title = String(e.title || 'GRACE event');
+      const photos = (Array.isArray(e.photos) ? e.photos : [])
+        .filter((p) => p && typeof p.thumb === 'string' && p.thumb)
+        .map((p) => ({
+          thumb: p.thumb,
+          full: typeof p.full === 'string' && p.full ? p.full : p.thumb,
+          w: num(p.w) || 4,
+          h: num(p.h) || 3,
+          alt: typeof p.alt === 'string' ? p.alt.trim() : ''
+        }));
+      photos.forEach((p, i) => { if (!p.alt) p.alt = `Photo ${i + 1} of ${photos.length} from ${title}`; });
+      return {
+        slug: e.slug,
+        title,
+        date: typeof e.date === 'string' ? e.date : '',
+        dateLabel: e.dateLabel != null ? String(e.dateLabel) : '',
+        place: typeof e.place === 'string' && e.place.trim() ? e.place.trim() : null,
+        videos: (Array.isArray(e.videos) ? e.videos : [])
+          .filter((v) => v && typeof v.id === 'string' && v.id)
+          .map((v) => ({
+            id: v.id,
+            title: String(v.title || 'Event video'),
+            duration: v.duration ? String(v.duration) : null,
+            poster: typeof v.poster === 'string' && v.poster ? v.poster : null
+          })),
+        photos
+      };
+    });
+  }
+
+  /* ─── Page state ─── */
+  let events = [];
+  let current = null;
+  let videoIndex = 0;
+  let pending = false;
+  let listScrollY = 0;
+  let isDemo = false;
+  let tiles = [];
+  const linkBySlug = new Map();
+
+  function setState(state, { keepGate = false } = {}) {
+    main.dataset.state = state;
+    gate.hidden = state !== 'gate' && !keepGate;
+    statusSec.hidden = state !== 'empty' && state !== 'error';
+    app.hidden = state !== 'loading' && state !== 'app';
+    if (state === 'loading') shell.setAttribute('aria-busy', 'true');
+    else shell.removeAttribute('aria-busy');
+    if (state !== 'app') document.title = BASE_TITLE;
+  }
+
+  function showStatus(kind, { userAction = false } = {}) {
+    setPending(false);
+    statusText.textContent = kind === 'empty' ? MSG_EMPTY : MSG_LOAD;
+    retryBtn.hidden = kind !== 'error';
+    setState(kind);
+    announce(statusText.textContent);
+    if (userAction) statusTitle.focus();
+  }
+
+  function showGate(withError, userAction = false) {
+    setPending(false);
+    setState('gate');
+    if (withError) formError.textContent = MSG_GENERIC;
+    else if (userAction) emailInput.focus();
+  }
+
+  function hasDemoAccess() {
+    try { return sessionStorage.getItem(DEMO_KEY) === '1'; } catch (err) { return false; }
+  }
+
+  /* ─── Loading media ─── */
+  // userAction: the visitor asked for this load (gate submit or Try again), so focus follows the result.
+  async function loadMedia({ fromGate = false, userAction = false } = {}) {
+    const user = fromGate || userAction;
+    if (!fromGate) setState('loading');
+    let res;
+    try {
+      res = await fetchWithTimeout(API_MEDIA, {
+        credentials: 'same-origin',
+        cache: 'no-store',
+        headers: { Accept: 'application/json' }
+      });
+    } catch (err) {
+      return IS_LOCAL ? localFallback(fromGate, user) : showStatus('error', { userAction: user });
+    }
+    if (res.status === 401) return showGate(fromGate, user);
+    if (res.status === 404 && IS_LOCAL) return localFallback(fromGate, user);
+    if (!res.ok) return showStatus('error', { userAction: user });
+    let data;
+    try { data = await res.json(); } catch (err) { return showStatus('error', { userAction: user }); }
+    renderApp(data, { demo: false, fromGate, userAction: user });
+  }
+
+  function localFallback(fromGate, user) {
+    if (hasDemoAccess()) return loadDemo(fromGate, user);
+    return showGate(fromGate, user);
+  }
+
+  async function loadDemo(fromGate, user) {
+    if (!IS_LOCAL) return showStatus('error', { userAction: user });
+    try {
+      const res = await fetch(DEMO_URL, { cache: 'no-store' });
+      if (!res.ok) throw new Error(String(res.status));
+      renderApp(await res.json(), { demo: true, fromGate, userAction: user });
+    } catch (err) {
+      showStatus('error', { userAction: user });
+    }
+  }
+
+  retryBtn.addEventListener('click', () => {
+    loadMedia({ userAction: true }); // shows the loading view synchronously
+    sideTitle.focus({ preventScroll: true });
+    announce('Loading photos and videos');
+  });
+
+  /* ─── Email gate ─── */
+  function setPending(on) {
+    if (pending === on) return;
+    pending = on;
+    submitBtn.classList.toggle('is-pending', on);
+    submitText.textContent = on ? 'Opening…' : SUBMIT_LABEL;
+    if (on) {
+      submitBtn.setAttribute('aria-disabled', 'true');
+      form.setAttribute('aria-busy', 'true');
+      announce('Opening photos and videos…');
+    } else {
+      submitBtn.removeAttribute('aria-disabled');
+      form.removeAttribute('aria-busy');
+    }
+  }
+
+  function clearErrors() {
+    emailError.textContent = '';
+    formError.textContent = '';
+    emailInput.removeAttribute('aria-invalid');
+  }
+
+  function showEmailError(msg = MSG_EMAIL) {
+    emailInput.setAttribute('aria-invalid', 'true');
+    emailError.textContent = msg;
+    emailInput.focus();
+  }
+
+  // Signed in: the gate (mosaic included) stays painted over the app and dissolves into it.
+  function leaveGate() {
+    gate.classList.add('is-leaving');
+    gate.inert = true;
+    const runs = [gate.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 360, easing: EASE_OUT, fill: 'forwards' })];
+    if (!calm()) {
+      const mosaic = gate.querySelector('.gate-mosaic');
+      if (mosaic) runs.push(mosaic.animate([{ transform: 'none' }, { transform: 'scale(1.04)' }], { duration: 480, easing: EASE_OUT, fill: 'forwards' }));
+      app.animate([{ transform: 'translateY(8px)' }, { transform: 'none' }], { duration: 420, easing: EASE_SPRING });
+    }
+    const done = () => {
+      runs.forEach((a) => a.cancel());
+      gate.hidden = true;
+      gate.classList.remove('is-leaving');
+      gate.inert = false;
+      setPending(false);
+    };
+    runs[0].finished.then(done, done);
+  }
+
+  emailInput.addEventListener('input', () => {
+    if (emailInput.getAttribute('aria-invalid') === 'true' && emailInput.validity.valid && emailInput.value.trim()) {
+      emailInput.removeAttribute('aria-invalid');
+      emailError.textContent = '';
+    }
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (pending) return;
+    clearErrors();
+    const email = emailInput.value.trim();
+    emailInput.value = email;
+    if (!email) { showEmailError(MSG_EMAIL_EMPTY); return; }
+    if (!emailInput.checkValidity()) { showEmailError(MSG_EMAIL); return; }
+
+    setPending(true);
+    let res;
+    try {
+      res = await fetchWithTimeout(API_ACCESS, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ email, news: newsBox.checked, company: honeypot.value })
+      });
+    } catch (err) {
+      if (IS_LOCAL) return acceptLocally();
+      setPending(false);
+      formError.textContent = MSG_GENERIC;
+      return;
+    }
+
+    if (res.status === 204 || res.ok) {
+      await loadMedia({ fromGate: true });
+      if (main.dataset.state !== 'app') setPending(false); // on success the gate's fade-out resets it
+      return;
+    }
+    if (res.status === 404 && IS_LOCAL) return acceptLocally();
+
+    setPending(false);
+    if (res.status === 400) {
+      let body = null;
+      try { body = await res.json(); } catch (err) { body = null; }
+      if (body && body.error === 'email') { showEmailError(); return; }
+    }
+    formError.textContent = MSG_GENERIC;
+  });
+
+  async function acceptLocally() {
+    try { sessionStorage.setItem(DEMO_KEY, '1'); } catch (err) { /* private mode: fine for this tab */ }
+    await loadDemo(true, true);
+    if (main.dataset.state !== 'app') setPending(false);
+  }
+
+  /* ─── Rendering the browser ─── */
+  function renderApp(data, { demo, fromGate, userAction = false }) {
+    events = normalize(data);
+    if (!events.length) { showStatus('empty', { userAction }); return; }
+
+    isDemo = demo;
+    buildList();
+    current = null;
+    const { missing } = applyRoute();
+    renderNotes(missing);
+    const crossFade = fromGate && !gate.hidden;
+    setState('app', { keepGate: crossFade });
+    if (crossFade) leaveGate();
+    layoutGrids();
+    updateTitle();
+    if (missing) announce(MSG_MISSING);
+
+    if (fromGate || userAction) {
+      if (isPhone() && shell.dataset.view === 'list') sideTitle.focus({ preventScroll: true });
+      else focusHeading();
+    }
+  }
+
+  // One-line notes above the browser: a stale ?event= link, and the local sample-data marker.
+  function renderNotes(missing) {
+    notes.textContent = '';
+    if (missing) notes.append(h('p', { class: 'route-note' }, icon('info'), MSG_MISSING));
+    if (isDemo) notes.append(h('p', { class: 'demo-note' }, icon('info'), 'Sample data — local preview'));
+    notes.hidden = !notes.childElementCount;
+  }
+
+  // Event cover: the first photo's 640px version, else the video poster the player uses,
+  // else a quiet navy square. Decorative: the link text already names the event.
+  function coverFor(ev, i) {
+    const attrs = { loading: i < 4 ? 'eager' : 'lazy', decoding: 'async', draggable: 'false' };
+    let img = null;
+    if (ev.photos.length) img = h('img', { src: ev.photos[0].thumb, alt: '', ...attrs });
+    else if (ev.videos.length) img = posterImage(ev.videos[0], 'mqdefault', attrs);
+    return h('span', { class: 'ev-cover', 'aria-hidden': 'true' }, img ? fadeOnLoad(img) : null);
+  }
+
+  function buildList() {
+    list.textContent = '';
+    linkBySlug.clear();
+    events.forEach((ev, i) => {
+      const count = countLine(ev);
+      const link = h('a', { class: 'ev-link', href: `?event=${encodeURIComponent(ev.slug)}`, 'data-slug': ev.slug },
+        coverFor(ev, i),
+        h('span', { class: 'ev-link-text' },
+          h('span', { class: 'ev-link-title' }, ev.title),
+          ev.dateLabel ? h('time', { class: 'ev-link-date', datetime: ev.date || null }, ev.dateLabel) : null,
+          count ? h('span', { class: 'ev-link-count' }, count) : null
+        )
+      );
+      const chev = icon('chev');
+      chev.classList.add('ev-link-chev');
+      link.append(chev);
+      link.addEventListener('click', onListClick);
+      list.append(h('li', null, link));
+      linkBySlug.set(ev.slug, link);
+    });
+  }
+
+  function updateCurrentLink() {
+    const showCurrent = !isPhone() || shell.dataset.view === 'event';
+    for (const [slug, link] of linkBySlug) {
+      if (showCurrent && current && slug === current.slug) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    }
+  }
+
+  function renderEvent(ev, { animate = false } = {}) {
+    current = ev;
+    videoIndex = 0;
+
+    const back = h('button', { class: 'ev-back', type: 'button' }, icon('back'), 'All events');
+    back.addEventListener('click', backToList);
+
+    const meta = h('div', { class: 'ev-meta' },
+      ev.dateLabel ? h('span', { class: 'ev-meta-item' }, icon('date'), h('time', { datetime: ev.date || null }, ev.dateLabel)) : null,
+      ev.place ? h('span', { class: 'ev-meta-item' }, icon('place'), ev.place) : null
+    );
+
+    const head = h('header', { class: 'ev-head' },
+      back,
+      h('h2', { class: 'ev-title', id: 'ev-title', tabindex: '-1' }, ev.title),
+      meta.childElementCount ? meta : null
+    );
+
+    const article = h('article', { class: 'ev', 'aria-labelledby': 'ev-title' }, head);
+    const parts = [head];
+    tiles = [];
+    // Photo-only events (every launch-day event) lead with their first photo in the player's place.
+    const lead = ev.videos.length ? null : ev.photos.length ? buildLead(ev) : null;
+    if (ev.videos.length) parts.push(buildVideos(ev));
+    else if (lead) parts.push(lead);
+    const gridFrom = lead ? 1 : 0;
+    if (ev.photos.length > gridFrom) parts.push(buildPhotos(ev, gridFrom));
+    article.append(...parts.slice(1));
+
+    evMain.textContent = '';
+    evMain.append(article);
+    layoutGrids();
+
+    // Switching events: header, then media, then photos.
+    if (animate) parts.forEach((el, k) => enter(el, { y: 10, delay: k * 60 }));
+  }
+
+  /* ─── Videos ─── */
+  let playerEl = null;
+  let captionEl = null;
+  let moreBlock = null;
+  let moreRow = null;
+
+  function buildVideos(ev) {
+    playerEl = h('div', { class: 'player' });
+    captionEl = h('p', { class: 'player-cap' });
+    moreRow = h('ul', { class: 'mv-row' });
+    moreBlock = h('div', { class: 'mv-block' }, h('h3', { class: 'sub-head' }, 'More videos'), moreRow);
+    const wrap = h('div', { class: 'ev-videos' }, playerEl, captionEl, moreBlock);
+    showVideo(0, { play: false });
+    return wrap;
+  }
+
+  function showVideo(i, { play }) {
+    videoIndex = i;
+    const v = current.videos[i];
+    playerEl.textContent = '';
+    playerEl.append(posterButton(v));
+    if (play) startVideo(v);
+
+    captionEl.textContent = v.title;
+
+    moreRow.textContent = '';
+    current.videos.forEach((other, j) => { if (j !== i) moreRow.append(moreItem(other, j)); });
+    moreBlock.hidden = current.videos.length < 2;
+  }
+
+  function posterImage(v, size, extra) {
+    const fallback = `https://i.ytimg.com/vi/${ytId(v)}/hqdefault.jpg`;
+    const src = v.poster || `https://i.ytimg.com/vi/${ytId(v)}/${size}.jpg`;
+    const img = h('img', { src, alt: '', decoding: 'async', draggable: 'false', ...extra });
+    if (!isDemoVideo(v)) {
+      const useFallback = () => { if (img.dataset.fallback) return; img.dataset.fallback = '1'; img.src = fallback; };
+      img.addEventListener('error', useFallback);
+      // A missing maxresdefault comes back as a 120px grey placeholder rather than an error.
+      img.addEventListener('load', () => { if (!v.poster && img.naturalWidth > 0 && img.naturalWidth <= 120) useFallback(); });
+    }
+    return img;
+  }
+
+  function posterButton(v) {
+    const label = `Play video: ${v.title}${v.duration ? ` (${v.duration})` : ''}`;
+    const btn = h('button', { class: 'player-poster', type: 'button', 'aria-label': label },
+      posterImage(v, 'maxresdefault', { fetchpriority: 'high' }),
+      h('span', { class: 'player-play', 'aria-hidden': 'true' }, icon('play')),
+      v.duration ? h('span', { class: 'player-dur', 'aria-hidden': 'true' }, v.duration) : null
+    );
+    btn.addEventListener('click', () => startVideo(v));
+    btn.addEventListener('pointerenter', warmYouTube, { once: true });
+    btn.addEventListener('focus', warmYouTube, { once: true });
+    return btn;
+  }
+
+  let warmed = false;
+  function warmYouTube() {
+    if (warmed) return;
+    warmed = true;
+    for (const href of ['https://www.youtube-nocookie.com', 'https://www.youtube.com']) {
+      document.head.append(h('link', { rel: 'preconnect', href }));
+    }
+  }
+
+  function startVideo(v) {
+    if (isDemoVideo(v)) {
+      playerEl.textContent = '';
+      const demo = h('div', { class: 'player-demo', role: 'status', tabindex: '-1' },
+        posterImage(v, 'hqdefault'),
+        h('p', { class: 'player-demo-msg' }, 'Sample video — real videos play here from YouTube')
+      );
+      playerEl.append(demo);
+      demo.focus({ preventScroll: true });
+      return;
+    }
+    // The poster stays put and its play button turns into a spinner until YouTube is ready.
+    const poster = playerEl.querySelector('.player-poster');
+    if (!poster || poster.classList.contains('is-loading')) return;
+    poster.classList.add('is-loading');
+    poster.tabIndex = -1;
+    poster.setAttribute('aria-hidden', 'true');
+
+    const frame = h('iframe', {
+      src: `https://www.youtube-nocookie.com/embed/${ytId(v)}?autoplay=1&rel=0&playsinline=1&iv_load_policy=3&cc_load_policy=1`,
+      title: `YouTube video: ${v.title}`,
+      allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen',
+      allowfullscreen: true,
+      referrerpolicy: 'strict-origin-when-cross-origin'
+    });
+    frame.style.opacity = '0';
+    let shown = false;
+    const reveal = () => {
+      if (shown || !frame.isConnected) return;
+      shown = true;
+      frame.style.opacity = '';
+      const finish = () => poster.remove();
+      if (calm()) { finish(); return; }
+      frame.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 280, easing: EASE_OUT }).finished.then(finish, finish);
+    };
+    frame.addEventListener('load', reveal, { once: true });
+    setTimeout(reveal, 6000); // never leave a spinner if the load event goes missing
+    playerEl.append(frame);
+    frame.focus({ preventScroll: true });
+  }
+
+  function moreItem(v, j) {
+    const label = `Play ${v.title}${v.duration ? ` (${v.duration})` : ''}`;
+    const btn = h('button', { class: 'mv', type: 'button', 'aria-label': label },
+      h('span', { class: 'mv-thumb' },
+        posterImage(v, 'mqdefault', { loading: 'lazy' }),
+        h('span', { class: 'mv-play', 'aria-hidden': 'true' }, icon('playSm')),
+        v.duration ? h('span', { class: 'mv-dur', 'aria-hidden': 'true' }, v.duration) : null
+      ),
+      h('span', { class: 'mv-title' }, v.title)
+    );
+    btn.addEventListener('click', () => {
+      warmYouTube();
+      showVideo(j, { play: true });
+      const top = playerEl.getBoundingClientRect().top;
+      const navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 0;
+      if (top < navH) window.scrollBy({ top: top - navH - 24, behavior: calm() ? 'auto' : 'smooth' });
+    });
+    return h('li', { class: 'mv-item' }, btn);
+  }
+
+  /* ─── Photos ─── */
+  // The lead photo: full column width, its shape clamped between 16:9 and 4:5, opens the viewer at photo 1.
+  function buildLead(ev) {
+    const p = ev.photos[0];
+    const ratio = Math.min(16 / 9, Math.max(4 / 5, p.w / p.h));
+    const img = h('img', {
+      src: p.full,
+      srcset: p.full !== p.thumb ? `${p.thumb} 640w, ${p.full} 1600w` : null,
+      sizes: p.full !== p.thumb ? '(max-width: 767px) calc(100vw - 48px), 860px' : null,
+      alt: p.alt, width: p.w, height: p.h,
+      decoding: 'async', fetchpriority: 'high', draggable: 'false'
+    });
+    const btn = h('button', { class: 'ph ph-lead', type: 'button', 'aria-haspopup': 'dialog', style: `aspect-ratio: ${ratio.toFixed(4)}` },
+      fadeOnLoad(img), h('span', { class: 'ph-shield', 'aria-hidden': 'true' }));
+    btn.addEventListener('click', () => openViewer(ev, 0, btn));
+    tiles[0] = btn;
+    return h('div', { class: 'ev-lead' }, btn);
+  }
+
+  function buildPhotos(ev, from) {
+    const n = ev.photos.length;
+    const grid = h('ul', { class: 'ph-grid' });
+    const eager = ev.videos.length === 0 ? 3 : 0;
+    const rows = [];
+    for (let i = from; i < n; i++) {
+      const p = ev.photos[i];
+      const img = h('img', {
+        src: p.thumb, alt: p.alt, width: p.w, height: p.h,
+        loading: i - from < eager ? 'eager' : 'lazy', decoding: 'async', draggable: 'false'
+      });
+      const btn = h('button', { class: 'ph', type: 'button', 'aria-haspopup': 'dialog' },
+        fadeOnLoad(img), h('span', { class: 'ph-shield', 'aria-hidden': 'true' }));
+      btn.addEventListener('click', () => openViewer(ev, i, btn));
+      tiles[i] = btn;
+      const li = h('li', { class: 'ph-item' }, btn);
+      rows.push({ li, r: p.w / p.h });
+      grid.append(li);
+    }
+    grid.phItems = rows;
+    watchGrid(grid);
+    // "Photos (n)" counts the whole album, lead photo included.
+    return h('section', { class: 'ph-block', 'aria-labelledby': 'ph-head' },
+      h('h3', { class: 'sub-head', id: 'ph-head' }, `Photos (${n})`),
+      grid
+    );
+  }
+
+  /* ─── Justified photo rows ─── */
+  // Every full row is scaled to the column's exact width, so photos of one shape in a row
+  // share one size. Recomputed on a rAF-throttled ResizeObserver.
+  const grids = new Set();
+  let gridFrame = 0;
+  const queueGrids = () => {
+    if (gridFrame) return;
+    gridFrame = requestAnimationFrame(() => { gridFrame = 0; layoutGrids(); });
+  };
+  const gridObserver = 'ResizeObserver' in window ? new ResizeObserver(queueGrids) : null;
+  if (!gridObserver) window.addEventListener('resize', queueGrids);
+
+  function watchGrid(grid) {
+    for (const g of grids) {
+      if (!g.isConnected) { grids.delete(g); if (gridObserver) gridObserver.unobserve(g); }
+    }
+    grids.add(grid);
+    if (gridObserver) gridObserver.observe(grid);
+  }
+
+  function layoutGrids() { for (const g of grids) if (g.isConnected) layoutGrid(g); }
+
+  // Target row height: about 200px in a desktop column, less on narrow ones.
+  // Albums of up to 3 photos run taller. Both stay under half the width, which keeps
+  // two 4:3 photos side by side down to a 360px screen.
+  function rowTarget(width, count) {
+    return count <= 3
+      ? Math.min(320, Math.max(140, width * 0.5))
+      : Math.min(200, Math.max(110, width * 0.36));
+  }
+
+  function layoutGrid(grid) {
+    const items = grid.phItems;
+    const W = grid.clientWidth;
+    if (!W || !items || !items.length || grid.phWidth === W) return;
+    grid.phWidth = W;
+    const gap = parseFloat(getComputedStyle(grid).getPropertyValue('--ph-gap')) || 0;
+    const T = rowTarget(W, items.length);
+    const n = items.length;
+    let i = 0;
+    let y = 0;
+    let prevH = 0;
+    while (i < n) {
+      // Grow the row until it overflows at the target height; keep whichever cut lands closer
+      // to it by ratio, so a row 30% too tall and one 30% too short weigh the same.
+      let sum = 0;
+      let best = null;
+      let filled = false;
+      for (let j = i; j < n; j++) {
+        sum += items[j].r;
+        const rowH = (W - gap * (j - i)) / sum;
+        const miss = Math.abs(Math.log(rowH / T));
+        if (!best || miss < best.miss) best = { end: j, h: rowH, miss };
+        if (rowH < T) { filled = true; break; }
+      }
+      let end = best.end;
+      let rowH = best.h;
+      if (!filled) {
+        // Last row: stretch it if it is at least 70% full; otherwise keep the row height, left-aligned.
+        end = n - 1;
+        const fill = (sum * T + gap * (end - i)) / W;
+        rowH = fill >= 0.7 ? (W - gap * (end - i)) / sum : (prevH || T);
+      }
+      let x = 0;
+      for (let k = i; k <= end; k++) {
+        const w = items[k].r * rowH;
+        const s = items[k].li.style;
+        s.left = `${x.toFixed(2)}px`;
+        s.top = `${y.toFixed(2)}px`;
+        s.width = `${w.toFixed(2)}px`;
+        s.height = `${rowH.toFixed(2)}px`;
+        x += w + gap;
+      }
+      y += rowH + gap;
+      prevH = rowH;
+      i = end + 1;
+    }
+    grid.style.height = `${Math.max(0, y - gap).toFixed(2)}px`;
+  }
+
+  /* ─── Routing: ?event=<slug>, history.pushState, popstate ─── */
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (history.state && history.state.viewer) history.replaceState({ ...history.state, viewer: false }, '');
+
+  const getParam = () => new URLSearchParams(location.search).get('event');
+  const urlFor = (slug) => `${location.pathname}?event=${encodeURIComponent(slug)}`;
+
+  function setView(view) {
+    shell.dataset.view = view;
+    updateCurrentLink();
+    updateTitle();
+    layoutGrids(); // a grid that was hidden (phone list view) gets its rows before the next paint
+  }
+
+  // The tab names the event on show; the phone's list view and the gate keep the page title.
+  function updateTitle() {
+    const showing = current && main.dataset.state === 'app' && (!isPhone() || shell.dataset.view === 'event');
+    document.title = showing ? `${current.title} — ${BASE_TITLE}` : BASE_TITLE;
+  }
+
+  // Before data arrives, show the right skeleton for a phone.
+  setView(getParam() ? 'event' : 'list');
+
+  function applyRoute({ animate = false } = {}) {
+    const slug = getParam();
+    const ev = slug ? events.find((e) => e.slug === slug) : null;
+    const missing = Boolean(slug && !ev);
+    if (missing) history.replaceState({ media: true }, '', location.pathname);
+    const target = ev || events[0];
+    const changed = !current || current.slug !== target.slug;
+    if (changed) renderEvent(target, { animate });
+    setView(ev ? 'event' : 'list');
+    return { changed, missing };
+  }
+
+  const eventArticle = () => evMain.querySelector('.ev');
+  const evNav = list.parentElement;
+
+  function focusHeading() {
+    const heading = $('ev-title');
+    if (heading) heading.focus({ preventScroll: true });
+  }
+
+  function scrollToTop() {
+    if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  function onListClick(e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const slug = e.currentTarget.dataset.slug;
+    const ev = events.find((x) => x.slug === slug);
+    if (!ev) return;
+    if (notes.querySelector('.route-note')) renderNotes(false);
+
+    if (isPhone()) {
+      listScrollY = window.scrollY;
+      if (getParam() !== slug) history.pushState({ media: true, fromList: true }, '', urlFor(slug));
+      if (!current || current.slug !== slug) renderEvent(ev);
+      setView('event');
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      focusHeading();
+      enter(eventArticle(), { x: 24 });
+      return;
+    }
+
+    if (current && current.slug === slug) { focusHeading(); return; }
+    history.pushState({ media: true }, '', urlFor(slug));
+    renderEvent(ev, { animate: true });
+    setView('event');
+    scrollToTop();
+    focusHeading();
+  }
+
+  function backToList() {
+    if (history.state && history.state.fromList) { history.back(); return; }
+    history.pushState({ media: true }, '', location.pathname);
+    showListAgain(current && current.slug);
+  }
+
+  function showListAgain(fromSlug) {
+    setView('list');
+    window.scrollTo({ top: listScrollY, behavior: 'auto' });
+    const link = fromSlug && linkBySlug.get(fromSlug);
+    if (link) link.focus({ preventScroll: true });
+    else sideTitle.focus({ preventScroll: true });
+    if (isPhone()) enter(evNav, { x: -24 });
+  }
+
+  window.addEventListener('popstate', () => {
+    if (viewer.dlg.open) {
+      finishCloseViewer();
+      return;
+    }
+    if (viewer.awaitingBack) {
+      viewer.awaitingBack = false;
+      return;
+    }
+    if (!events.length || main.dataset.state !== 'app') return;
+    const prevView = shell.dataset.view;
+    const prevSlug = current && current.slug;
+    const { changed, missing } = applyRoute({ animate: !isPhone() });
+    renderNotes(missing);
+    if (missing) announce(MSG_MISSING);
+    const view = shell.dataset.view;
+    if (isPhone()) {
+      if (view === 'list' && prevView === 'event') showListAgain(prevSlug);
+      else if (view === 'event' && (changed || prevView !== 'event')) {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        focusHeading();
+        enter(eventArticle(), { x: 24 });
+      }
+    } else if (changed) {
+      scrollToTop();
+      focusHeading();
+    }
+  });
+
+  phoneMQ.addEventListener('change', () => { updateCurrentLink(); updateTitle(); });
+
+  /* ─── Photo protection: no context menu or drag on photos ─── */
+  const PROTECTED = '.ph, .viewer-stage';
+  document.addEventListener('contextmenu', (e) => { if (e.target.closest && e.target.closest(PROTECTED)) e.preventDefault(); });
+  document.addEventListener('dragstart', (e) => { if (e.target.closest && e.target.closest(PROTECTED)) e.preventDefault(); });
+
+  /* ─── Full-screen viewer ─── */
+  const viewer = {
+    dlg: $('viewer'),
+    stage: $('viewer-stage'),
+    count: $('viewer-count'),
+    live: $('viewer-live'),
+    prev: $('viewer-prev'),
+    next: $('viewer-next'),
+    close: $('viewer-close'),
+    img: null,
+    photos: [],
+    index: 0,
+    trigger: null,
+    closing: false,
+    awaitingBack: false,
+    handoff: null,
+    swipedAt: 0
+  };
+
+  // A swiped photo finishes leaving before the next one enters; anything else cuts it short.
+  function cancelHandoff() {
+    const run = viewer.handoff;
+    viewer.handoff = null;
+    if (run) run.cancel();
+  }
+  const fullReady = new Set();
+
+  function preload(src) {
+    if (!src || fullReady.has(src)) return;
+    const im = new Image();
+    im.decoding = 'async';
+    im.onload = () => fullReady.add(src);
+    im.src = src;
+  }
+
+  function ensureViewerImage() {
+    if (viewer.img) return viewer.img;
+    viewer.img = h('img', { class: 'viewer-img', alt: '', draggable: 'false', decoding: 'async' });
+    viewer.stage.prepend(viewer.img);
+    return viewer.img;
+  }
+
+  function showPhoto(i, dir = 0) {
+    const n = viewer.photos.length;
+    const idx = ((i % n) + n) % n;
+    viewer.index = idx;
+    const p = viewer.photos[idx];
+    const img = ensureViewerImage();
+    cancelHandoff();
+
+    img.alt = p.alt;
+    img.width = p.w;
+    img.height = p.h;
+    img.style.transform = '';
+    if (fullReady.has(p.full)) {
+      img.src = p.full;
+    } else {
+      img.src = p.thumb;
+      const im = new Image();
+      im.decoding = 'async';
+      im.onload = () => { fullReady.add(p.full); if (viewer.index === idx && viewer.dlg.open) img.src = p.full; };
+      im.src = p.full;
+    }
+
+    viewer.count.textContent = `${idx + 1} / ${n}`;
+    const pos = `Photo ${idx + 1} of ${n}`;
+    viewer.live.textContent = /^photo \d+ of \d+/i.test(p.alt) ? p.alt : `${pos}: ${p.alt}`;
+
+    if (n > 1) {
+      preload(viewer.photos[(idx + 1) % n].full);
+      preload(viewer.photos[(idx - 1 + n) % n].full);
+    }
+
+    if (dir && !calm()) {
+      // The next photo enters from the side it lives on.
+      img.animate([{ transform: `translateX(${dir * 48}px)` }, { transform: 'none' }], { duration: 360, easing: EASE_SPRING });
+      img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: EASE_OUT });
+    }
+  }
+
+  function go(step) {
+    if (viewer.photos.length < 2) return;
+    showPhoto(viewer.index + step, step);
+  }
+
+  function openViewer(ev, i, trigger) {
+    viewer.photos = ev.photos;
+    viewer.trigger = trigger;
+    viewer.closing = false;
+    viewer.dlg.setAttribute('aria-label', `Photos from ${ev.title}`);
+    const single = ev.photos.length < 2;
+    viewer.prev.hidden = single;
+    viewer.next.hidden = single;
+
+    showPhoto(i);
+    document.documentElement.classList.add('viewer-open');
+    viewer.dlg.showModal();
+    requestAnimationFrame(() => viewer.dlg.classList.add('is-open'));
+    if (!calm()) {
+      viewer.img.animate([{ transform: 'scale(0.96)' }, { transform: 'none' }], { duration: 360, easing: EASE_SPRING });
+      viewer.img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: EASE_OUT });
+    }
+    viewer.close.focus();
+    // A history entry for the viewer, so the phone's back button closes it.
+    history.pushState({ ...(history.state || {}), viewer: true }, '', location.href);
+  }
+
+  function requestCloseViewer() {
+    if (!viewer.dlg.open || viewer.closing || viewer.awaitingBack) return;
+    if (history.state && history.state.viewer) {
+      // Leave the viewer's history entry; popstate then finishes the close.
+      viewer.awaitingBack = true;
+      history.back();
+      setTimeout(() => { if (viewer.awaitingBack) finishCloseViewer(); }, 600);
+    } else {
+      finishCloseViewer();
+    }
+  }
+
+  // Focus lands on the tile of the photo last shown (scrolled into view if needed), else the opener.
+  function returnFocus() {
+    const tile = tiles[viewer.index];
+    const back = tile && tile.isConnected ? tile : viewer.trigger;
+    if (back && back.isConnected) back.focus();
+  }
+
+  function finishCloseViewer() {
+    viewer.awaitingBack = false;
+    if (!viewer.dlg.open || viewer.closing) return;
+    viewer.closing = true;
+    cancelHandoff();
+    viewer.dlg.classList.remove('is-open');
+    document.documentElement.classList.remove('viewer-open');
+    const done = () => { if (viewer.dlg.open) viewer.dlg.close(); };
+    // Close when the fade-out has actually played, rather than on a guessed timer.
+    void getComputedStyle(viewer.dlg).opacity;
+    const fades = viewer.dlg.getAnimations().filter((a) => a.transitionProperty === 'opacity');
+    if (!fades.length) { done(); return; }
+    Promise.all(fades.map((a) => a.finished)).then(done, done);
+  }
+
+  viewer.close.addEventListener('click', requestCloseViewer);
+  viewer.prev.addEventListener('click', () => go(-1));
+  viewer.next.addEventListener('click', () => go(1));
+  viewer.dlg.addEventListener('cancel', (e) => { e.preventDefault(); requestCloseViewer(); });
+  viewer.dlg.addEventListener('close', () => {
+    const ours = viewer.closing;
+    viewer.closing = false;
+    viewer.dlg.classList.remove('is-open');
+    document.documentElement.classList.remove('viewer-open');
+    returnFocus();
+    // Closed by the browser itself (not through our flow): drop the viewer's history entry too.
+    if (!ours && history.state && history.state.viewer && !viewer.awaitingBack) {
+      viewer.awaitingBack = true;
+      history.back();
+    }
+  });
+
+  viewer.dlg.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+    else if (e.key === 'Tab') {
+      const items = [viewer.close, viewer.prev, viewer.next].filter((b) => !b.hidden);
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (!items.includes(document.activeElement)) { e.preventDefault(); first.focus(); }
+      else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  // A tap or click anywhere except the photo or a control closes the viewer.
+  viewer.dlg.addEventListener('click', (e) => {
+    if (e.target.closest('.viewer-btn')) return;
+    if (performance.now() - viewer.swipedAt < 450) return;
+    const img = viewer.img;
+    if (img) {
+      const r = img.getBoundingClientRect();
+      if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) return;
+    }
+    requestCloseViewer();
+  });
+
+  // Swipe on touch screens: past 48px, or a quick flick past 16px.
+  function handOff(dx) {
+    const step = dx < 0 ? 1 : -1;
+    const img = viewer.img;
+    viewer.swipedAt = performance.now();
+    if (!img || calm()) { if (img) img.style.transform = ''; go(step); return; }
+    const to = Math.sign(dx) * Math.max(120, Math.abs(dx) + 24);
+    img.style.transform = '';
+    const out = img.animate(
+      [{ transform: `translateX(${dx}px)`, opacity: 1 }, { transform: `translateX(${to}px)`, opacity: 0 }],
+      { duration: 140, easing: EASE_EXIT, fill: 'forwards' }
+    );
+    viewer.handoff = out;
+    out.finished.then(() => {
+      if (viewer.handoff !== out) return;
+      viewer.handoff = null;
+      out.cancel();
+      go(step);
+    }, () => {});
+  }
+
+  let touch = null;
+  viewer.stage.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) { touch = null; return; }
+    const t = e.touches[0];
+    touch = { x: t.clientX, y: t.clientY, dx: 0, axis: null, t0: performance.now() };
+  }, { passive: true });
+  viewer.stage.addEventListener('touchmove', (e) => {
+    if (!touch) return;
+    if (e.touches.length !== 1) { touch = null; if (viewer.img) viewer.img.style.transform = ''; return; }
+    const t = e.touches[0];
+    const dx = t.clientX - touch.x;
+    const dy = t.clientY - touch.y;
+    if (!touch.axis && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) touch.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+    if (touch.axis === 'x') {
+      touch.dx = dx;
+      if (!calm() && viewer.photos.length > 1) viewer.img.style.transform = `translateX(${dx}px)`;
+    }
+  }, { passive: true });
+  const endTouch = () => {
+    if (!touch) return;
+    const { dx, axis, t0 } = touch;
+    touch = null;
+    const speed = Math.abs(dx) / Math.max(1, performance.now() - t0);
+    const flick = Math.abs(dx) > 16 && speed > 0.5;
+    if (axis === 'x' && (Math.abs(dx) > 48 || flick) && viewer.photos.length > 1) {
+      handOff(dx);
+      return;
+    }
+    const img = viewer.img;
+    if (img && img.style.transform) {
+      img.style.transform = '';
+      if (!calm()) img.animate([{ transform: `translateX(${dx}px)` }, { transform: 'none' }], { duration: 360, easing: EASE_SPRING });
+    }
+  };
+  viewer.stage.addEventListener('touchend', endTouch);
+  viewer.stage.addEventListener('touchcancel', endTouch);
+
+  /* ─── Go ─── */
+  loadMedia();
+})();
+</script>
+</body>
+</html>

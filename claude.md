@@ -39,12 +39,12 @@
 
 ## Anti-Generic Guardrails
 - **Colors:** Never use default Tailwind palette (indigo-500, blue-600, etc.). Pick a custom brand color and derive from it.
-- **Shadows:** Never use flat `shadow-md`. Use layered, color-tinted shadows with low opacity.
+- **Shadows:** Never use flat `shadow-md`. Use soft, low-opacity shadows tinted toward the brand navy — never saturated, glowing, or colored-light shadows.
 - **Typography:** Never use the same font for headings and body. Pair a display/serif with a clean sans. Apply tight tracking (`-0.03em`) on large headings, generous line-height (`1.7`) on body.
-- **Gradients:** Layer multiple radial gradients. Add grain/texture via SVG noise filter for depth.
+- **Gradients & texture:** Only as a deliberate brand moment (e.g. a festival hero), at most one per page — never as a default background wash, never behind running text, never hue-to-hue (e.g. purple→blue). Grain/noise texture follows the same rule.
 - **Animations:** Only animate `transform` and `opacity`. Never `transition-all`. Use spring-style easing.
 - **Interactive states:** Every clickable element needs hover, focus-visible, and active states. No exceptions.
-- **Images:** Add a gradient overlay (`bg-gradient-to-t from-black/60`) and a color treatment layer with `mix-blend-multiply`.
+- **Images:** Add a gradient overlay (`bg-gradient-to-t from-black/60`) and a color treatment layer with `mix-blend-multiply`. **Exception (owner-approved):** gallery/album photos — e.g. Media page photo tiles, lead photos, event cover thumbnails — show in true colour; video thumbnails and any image with text or controls on top keep the overlay.
 - **Spacing:** Use intentional, consistent spacing tokens — not random Tailwind steps.
 - **Depth:** Surfaces should have a layering system (base → elevated → floating), not all sit at the same z-plane.
 
@@ -54,3 +54,16 @@
 - Do not stop after one screenshot pass
 - Do not use `transition-all`
 - Do not use default Tailwind blue/indigo as primary color
+
+## UI/UX & Marketing Team (subagents)
+Custom agents live in `.claude/agents/` and are run together via the `/grace-team` skill (`audit`, `preship`, `build <request>`, `fix`).
+- Reviewers (read-only): `grace-award-jury`, `grace-brand-guardian`, `grace-ux-architect`, `grace-usability-tester`, `grace-visual-designer`, `grace-motion-interaction`, `grace-accessibility-auditor`, `grace-responsive-qa`, `grace-performance-seo`, `grace-content-strategist`, `grace-engagement-marketer`.
+- Post-build gate: `grace-unslop-check` (read-only) — runs after every build/fix and in preship: unslop audit + Hallmark `sloplint`.
+- Implementer: `grace-frontend-builder` — the only agent that edits files; follows every rule in this file.
+
+## Design toolchain
+Installed user-level in `~/.claude/skills/`: `hallmark` (Floor rules + `scripts/sloplint.mjs` linter), `unslop` (post-build slop audit, CC BY 4.0, by Damir Sokolovsky), `hairline-create` / `hairline-adopt` (interactive isometric line figures). 21st.dev MCP is configured in `.mcp.json` and activates once `API_KEY_21ST` is set (inspiration/search only — it outputs React; always port to static HTML + brand tokens).
+- **Precedence when rules disagree:** `brand_assets/brand_guidelines.png` > this file > Hallmark/unslop. A tool rule that contradicts the brand or this file is reported as an owner decision, never auto-"fixed".
+- **Hallmark in this project:** never deal a Hallmark theme — GRACE's brand is the material. Use its Floor and `sloplint` (`node ~/.claude/skills/hallmark/scripts/sloplint.mjs <file.html> --render`); gate 20 (stamp) only applies to pages built with Hallmark.
+- Astryx (meta/astryx) was reviewed and not adopted: it requires React 19 + StyleX; revisit only if the site moves to React.
+- Local tooling works: `node serve.mjs` and `node screenshot.mjs` (Puppeteer in `node_modules`). For mobile screenshots use a Puppeteer one-off at 390×844 rather than editing `screenshot.mjs`.
