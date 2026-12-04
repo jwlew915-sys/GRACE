@@ -103,8 +103,8 @@ async function notifyEmail(row) {
 }
 
 async function recordSheet(row) {
-  const url = process.env.SHEET_WEBHOOK_URL;
-  const secret = process.env.SHEET_WEBHOOK_SECRET;
+  const url = process.env.SHEET_WEBHOOK_URL?.trim();
+  const secret = process.env.SHEET_WEBHOOK_SECRET?.trim();
   if (!url || !secret) return false;
   try {
     const res = await fetch(url, {
